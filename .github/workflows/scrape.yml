@@ -1,10 +1,7 @@
-# Round 2: the origin serves a React SPA shell (Vite). The real content -
-# hero video, images, copy - lives in the JS/CSS bundles and any /api/*
-# endpoints they fetch. This pass downloads the bundles, walks every chunk
-# and asset reference, mirrors all media into scraped/media/, and dumps any
-# JSON API responses into scraped/api/. Everything lands on scrape-data.
-#
-# Run manually:  gh workflow run scrape.yml  (Actions UI).
+# Round 3: origin is intermittently unreachable, so no homepage fetch.
+# Seeds (script/css URLs) come from round-1 HTML already committed on
+# scrape-data. Every asset fetch falls back to the Wayback Machine when the
+# origin times out. Media mirror + API dumps land on scrape-data.
 
 name: Scrape webdosolutions.net bundles
 
@@ -28,10 +25,12 @@ jobs:
               with:
                   ref: main
 
+            - name: Restore round-1 snapshot
+              run: git fetch origin scrape-data && git checkout origin/scrape-data -- scraped
+
             - name: Mirror bundles, media and API payloads
               run: |
-                  mkdir -p scraped/assets-js scraped/assets-css scraped/media scraped/api
-                  cat > /tmp/scrape2.py <<'PY'
+                  cat > /tmp/scrape3.py <<'PY'
                   import re, subprocess, json, time
                   from pathlib import Path
                   from urllib.parse import urlparse, unquote
@@ -40,55 +39,61 @@ jobs:
                   ORIGIN = "https://webdosolutions.net"
                   JS = Path("scraped/assets-js"); CSS = Path("scraped/assets-css")
                   MEDIA = Path("scraped/media"); API = Path("scraped/api")
+                  for d in (JS, CSS, MEDIA, API):
+                      d.mkdir(parents=True, exist_ok=True)
 
-                  def curl(url, out, timeout=300):
-                      r = subprocess.run(["curl", "-sSL", "--compressed", "--retry", "3",
-                                          "--retry-delay", "3", "--max-time", str(timeout),
+                  WAYBACK = "https://web.archive.org/web/2026id_/"
+
+                  def curl(url, out, timeout=75):
+                      r = subprocess.run(["curl", "-sSL", "--compressed", "--retry", "2",
+                                          "--retry-delay", "2", "--max-time", str(timeout),
                                           "-A", UA, url, "-o", str(out)],
                                          capture_output=True, text=True)
                       ok = r.returncode == 0 and Path(out).exists() and Path(out).stat().st_size > 0
-                      print(("OK  " if ok else "FAIL") + f" {url} -> {out} ({Path(out).stat().st_size if Path(out).exists() else 0}b)")
+                      if ok:
+                          print(f"OK  {url} ({Path(out).stat().st_size}b)")
                       return ok
 
-                  # seed bundles from the live homepage shell
-                  shell = Path("/tmp/shell.html")
-                  curl(f"{ORIGIN}/", shell)
-                  html = shell.read_text(errors="ignore")
+                  def fetch(url, out):
+                      """Origin first; Wayback snapshot as fallback."""
+                      if curl(url, out):
+                          return "origin"
+                      if out.exists():
+                          out.unlink()
+                      wb = WAYBACK + url
+                      if curl(wb, out, timeout=120):
+                          print(f"WBA {url}")
+                          return "wayback"
+                      if out.exists():
+                          out.unlink()
+                      print(f"FAIL {url}")
+                      return None
+
+                  seen_urls, js_bodies = set(), []
+
+                  def fetch_asset(path, kind):
+                      if path in seen_urls:
+                          return
+                      seen_urls.add(path)
+                      url = path if path.startswith("http") else ORIGIN + path
+                      name = unquote(urlparse(url).path.split("/")[-1]) or f"asset_{len(seen_urls)}"
+                      out = (JS if kind == "js" else CSS) / name[:120]
+                      src = fetch(url, out)
+                      if src and kind == "js":
+                          js_bodies.append(out.read_text(errors="ignore"))
+
+                  # seeds from round-1 shell HTML (no live homepage fetch)
+                  html = Path("scraped/pages/home.html").read_text(errors="ignore")
                   seeds = set()
                   for m in re.finditer(r'<script[^>]*src="([^"]+)"', html):
                       seeds.add(m.group(1))
-                  for m in re.finditer(r'<link[^>]*href="([^"]+)"[^>]*rel="stylesheet"', html):
+                  for m in re.finditer(r'<link[^>]*href="([^"]+\.css)"', html):
                       seeds.add(m.group(1))
-                  # also from round-1 home page if present
-                  r1 = Path("scraped/pages/home.html")
-                  if r1.exists():
-                      h1 = r1.read_text(errors="ignore")
-                      for m in re.finditer(r'<script[^>]*src="([^"]+)"', h1):
-                          seeds.add(m.group(1))
-                      for m in re.finditer(r'<link[^>]*href="([^"]+)"[^>]*rel="stylesheet"', h1):
-                          seeds.add(m.group(1))
-                  print("seed bundles:", sorted(seeds))
-
-                  seen_urls = set()
-                  js_bodies = []
-
-                  def fetch_asset(url, kind):
-                      if url in seen_urls:
-                          return
-                      seen_urls.add(url)
-                      if url.startswith("/"):
-                          url = ORIGIN + url
-                      name = unquote(urlparse(url).path.split("/")[-1]) or f"asset_{len(seen_urls)}"
-                      out = (JS if kind == "js" else CSS) / name[:120]
-                      if not curl(url, out):
-                          return
-                      if kind == "js":
-                          js_bodies.append(out.read_text(errors="ignore"))
-
+                  print("seeds:", sorted(seeds))
                   for s in sorted(seeds):
                       fetch_asset(s, "js" if s.endswith(".js") else "css")
 
-                  # walk chunk imports: Vite keeps "chunk-XXX.js" / "assets/xxx.js" maps
+                  # walk chunk imports recursively
                   for _ in range(4):
                       refs = set()
                       for body in js_bodies:
@@ -99,18 +104,16 @@ jobs:
                           for m in re.finditer(r'assets/([A-Za-z0-9_.@-]+\.js)', body):
                               refs.add("/assets/" + m.group(1))
                       new = {r for r in refs if r not in seen_urls}
+                      print("chunk refs:", sorted(new))
                       for r in sorted(new):
                           fetch_asset(r, "js")
                       if not new:
                           break
 
-                  # CSS refs too
-                  all_css = "\n".join(p.read_text(errors="ignore") for p in CSS.glob("*")) if CSS.exists() else ""
-                  for m in re.finditer(r'["\'](/assets/[^"\']+?\.css)["\']', "\n".join(js_bodies)):
-                      fetch_asset(m.group(1), "css")
-
-                  # collect EVERY asset/media reference from JS + CSS bodies
+                  all_css = "\n".join(p.read_text(errors="ignore") for p in CSS.glob("*"))
                   bundle_all = "\n".join(js_bodies) + "\n" + all_css
+
+                  # every media reference in bundles/css
                   refs = set()
                   for m in re.finditer(r'["\'](/(?:assets|images|videos|img|media|storage)[/\\][^"\']+?)["\']', bundle_all):
                       refs.add(m.group(1))
@@ -118,42 +121,55 @@ jobs:
                       refs.add("/assets/" + m.group(1))
                   for m in re.finditer(r'(?:https?:)?//[^"\'\s\\)]+?\.(?:webm|mp4|mov|m3u8)(?:\?[^"\'\s\\)]*)?', bundle_all, re.I):
                       refs.add(m.group(0))
-                  ext_media = [r for r in sorted(refs)
-                               if re.search(r'\.(webm|mp4|mov|m3u8|ogg|mp3|wav|jpe?g|png|webp|gif|svg|avif|ico)$', r, re.I)]
-                  print(f"{len(ext_media)} media refs found:")
+                  ext_media = sorted({r for r in refs
+                                      if re.search(r'\.(webm|mp4|mov|m3u8|ogg|mp3|wav|jpe?g|png|webp|gif|svg|avif|ico)$', unquote(r), re.I)})
+                  print(f"{len(ext_media)} media refs:")
                   for r in ext_media:
                       print("  ", r)
 
-                  downloaded = []
-                  for r in ext_media:
-                      url = r if r.startswith("http") else ORIGIN + unquote(r)
-                      name = unquote(urlparse(url).path.split("/")[-1]) or f"media_{len(downloaded)}"
-                      out = MEDIA / name[:120]
-                      if out.exists():
-                          continue
-                      if curl(url, out, timeout=900):
-                          downloaded.append(out.name)
+                  # HERO VIDEO FIRST: sort by likely hero keywords then type
+                  def hero_rank(r):
+                      low = r.lower()
+                      score = 0
+                      if re.search(r'\.(webm|mp4|mov|m3u8)$', low):
+                          score -= 100
+                      for kw in ("hero", "banner", "intro", "home", "bg", "back"):
+                          if kw in low:
+                              score -= 20
+                      return score
+                  ordered = sorted(ext_media, key=hero_rank)
 
-                  # API endpoints the SPA fetches (all data lives here if any)
-                  apis = set()
-                  for m in re.finditer(r'["\'](/api/[A-Za-z0-9_?&=/.\-]+)["\']', bundle_all):
-                      apis.add(m.group(1))
-                  print("API endpoints:", sorted(apis) or "(none)")
-                  for a in sorted(apis):
+                  stats = []
+                  for r in ordered:
+                      url = r if r.startswith("http") else ORIGIN + unquote(r)
+                      name = unquote(urlparse(url).path.split("/")[-1]) or f"media_{len(stats)}"
+                      out = MEDIA / name[:120]
+                      if out.exists() and out.stat().st_size > 0:
+                          stats.append({"ref": r, "file": out.name, "via": "cached"})
+                          continue
+                      src = fetch(url, out)
+                      if src:
+                          stats.append({"ref": r, "file": out.name, "via": src})
+                      time.sleep(0.2)
+
+                  # API endpoints the SPA fetches
+                  apis = sorted({m.group(1) for m in re.finditer(r'["\'](/api/[A-Za-z0-9_?&=/.\-]+)["\']', bundle_all)})
+                  print("API endpoints:", apis or "(none)")
+                  for a in apis:
                       url = ORIGIN + a
                       out = API / (re.sub(r"[^A-Za-z0-9]+", "_", a)[:80] + ".json")
-                      curl(url, out, timeout=120)
+                      fetch(url, out)
                       time.sleep(0.3)
 
                   (Path("scraped") / "media_index.json").write_text(json.dumps({
-                      "media_downloaded": downloaded,
+                      "media": stats,
                       "media_refs": ext_media,
-                      "api_endpoints": sorted(apis),
+                      "api_endpoints": apis,
                       "bundles_seen": sorted(seen_urls),
                   }, indent=2))
                   print("DONE")
                   PY
-                  python3 /tmp/scrape2.py
+                  python3 /tmp/scrape3.py
 
             - name: Split oversized files (git 100MB hard limit)
               run: |
@@ -172,8 +188,7 @@ jobs:
               run: |
                   git config user.name "webdevshayan"
                   git config user.email "webdevshayan@gmail.com"
-                  git fetch origin scrape-data || true
-                  git checkout -B scrape-data origin/scrape-data 2>/dev/null || git checkout -B scrape-data
+                  git checkout -B scrape-data
                   git add -f scraped
-                  git commit -m "scrape2: SPA bundles, chunk walk, media mirror, API dumps $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing to commit"
+                  git commit -m "scrape3: bundles, chunk walk, media mirror, API dumps $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing to commit"
                   git push origin scrape-data
