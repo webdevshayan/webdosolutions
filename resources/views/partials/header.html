@@ -1,0 +1,51 @@
+{% raw %}
+<header class="sticky top-0 z-30 bg-light-surface/95 border-b border-light-outline-variant/40">
+  <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+    <a href="/" class="flex items-center gap-gutter-sm">
+      <div class="w-8 h-8 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-md">W</div>
+      <div class="flex flex-col">
+        <span class="font-headline text-title-md text-light-on-surface leading-none tracking-tight" data-design-text-token="title-md">Webdo Solutions</span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">FBR NTN 3520141929089</span>
+      </div>
+    </a>
+
+    <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-xl">
+      <a href="/" class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Home</a>
+      <a href="/ai-diploma" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">AI Diploma</a>
+      <a href="/courses" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">All Courses</a>
+      <a href="/orientation" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Free Orientation</a>
+      <a href="/blog" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Blog</a>
+      <a href="/about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
+    </nav>
+
+    <div class="flex items-center gap-gutter-md">
+      <a href="tel:+923055245594" class="hidden md:inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary tabular-nums" data-design-text-token="mono-sm">
+        +92 305 5245594
+      </a>
+      <a href="/portal" class="hidden xl:inline-flex font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Login</a>
+      <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-md bg-light-primary text-light-on-primary px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary shrink-0" data-seat="orientation">
+        <span data-design-text-token="label-lg">Reserve Seat</span>
+      </button>
+      <button type="button" aria-label="Toggle menu" aria-expanded="false" data-menu class="lg:hidden w-10 h-10 rounded-md bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface flex items-center justify-center">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" hidden class="lg:hidden border-t border-light-outline-variant/40 bg-light-surface-container-lowest">
+    <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+      <a href="/" class="font-label text-label-lg text-light-on-surface">Home</a>
+      <a href="/ai-diploma" class="font-label text-label-lg text-light-on-surface">AI Diploma</a>
+      <a href="/courses" class="font-label text-label-lg text-light-on-surface">All Courses</a>
+      <a href="/orientation" class="font-label text-label-lg text-light-on-surface">Free Orientation</a>
+      <a href="/blog" class="font-label text-label-lg text-light-on-surface">Blog</a>
+      <a href="/about" class="font-label text-label-lg text-light-on-surface">About</a>
+      <div class="flex items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant/40">
+        <a href="/portal" class="font-label text-label-lg text-light-primary">Student Portal</a>
+        <a href="/verify-certificate" class="font-label text-label-lg text-light-on-surface-variant">Verify Certificate</a>
+      </div>
+      <button type="button" data-seat="orientation" class="rounded-md bg-light-primary text-light-on-primary px-gutter-md py-3 font-label text-label-lg">Reserve Free Orientation Seat</button>
+    </div>
+  </div>
+</header>
+{% endraw %}

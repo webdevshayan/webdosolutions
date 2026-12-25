@@ -1,0 +1,172 @@
+{# Auto-converted from Stitch design: verify_certificate_desktop.html #}<!DOCTYPE html><html lang="en" data-view="desktop"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://webdosolutions.vercel.app/verify-certificate">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="geo.region" content="PK-PB">
+  <meta name="geo.placename" content="Lahore, Pakistan">
+  <meta name="theme-color" content="#00246E">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Webdo Solutions">
+  <meta property="og:locale" content="en_PK">
+  <meta property="og:url" content="https://webdosolutions.vercel.app/verify-certificate">
+  <meta property="og:title" content="Verify Any Webdo Graduate Certificate Instantly — Webdo Solutions">
+  <meta property="og:description" content="Employers and parents can authenticate any Webdo Solutions certificate ID (e.g. WDS-2026-8419) against the live registry — zero attendance-only certificates, verifiable 3-month internships.">
+  <meta property="og:image" content="https://webdosolutions.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Verify Any Webdo Graduate Certificate Instantly — Webdo Solutions">
+  <meta name="twitter:description" content="Employers and parents can authenticate any Webdo Solutions certificate ID (e.g. WDS-2026-8419) against the live registry — zero attendance-only certificates, verifiable 3-month internships.">
+  <meta name="twitter:image" content="https://webdosolutions.vercel.app/og-image.png">
+  <title>Verify Any Webdo Graduate Certificate Instantly — Webdo Solutions</title>
+  <meta name="description" content="Employers and parents can authenticate any Webdo Solutions certificate ID (e.g. WDS-2026-8419) against the live registry — zero attendance-only certificates, verifiable 3-month internships.">
+{{ jsonld | safe }}
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">{{ tailwind_config | safe }}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <script src="/js/app.js" defer></script>
+  <script>window.WEBDO = {{ globals | safe }};</script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div class="min-h-screen flex flex-col">
+{% include "site::partials.header" %}
+      <main id="top" class="flex-1 flex flex-col gap-section py-gutter-xl">
+        <section id="lookup" class="max-w-[1200px] mx-auto w-full px-page-margin pt-gutter-md">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+            <div class="lg:col-span-7 flex flex-col justify-between gap-gutter-xl">
+              <div class="flex flex-col gap-gutter-md">
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs rounded-md bg-success-container text-on-success-container px-2.5 py-1 font-mono text-mono-sm w-fit">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">
+                    verified
+                  </span>
+                  <span data-design-text-token="mono-sm">
+                    OFFICIAL CREDENTIAL & FBR VERIFICATION PORTAL
+                  </span>
+                </span>
+                <h1 class="font-display text-display-lg text-light-on-surface tracking-tight leading-none text-balance" data-design-text-token="display-lg">
+                  Verify Any Webdo Graduate Certificate Instantly.
+                </h1>
+                <p class="font-body text-body-lg text-light-on-surface-variant max-w-xl text-pretty leading-relaxed" data-design-text-token="body-lg">
+                  Employers, HR teams, and parents can authenticate any Webdo Solutions Diploma or 3-Month Agency Internship letter using the student's unique serial ID.
+                </p>
+                <form onsubmit="verifyCert(event)" class="rounded-xl bg-light-surface-container-lowest p-gutter-lg border border-light-outline-variant/70 flex flex-col gap-gutter-md" data-form="verify">
+                  <div class="flex flex-col sm:flex-row gap-gutter-sm">
+                    <input id="cert-input" type="text" required value="WDS-2026-8419" placeholder="Enter Certificate ID (e.g., WDS-2026-8419)" class="flex-1 rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-mono text-mono-md text-light-on-surface" />
+                    <button type="submit" class="rounded-md bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change shrink-0">
+                      <span data-design-text-token="label-lg">
+                        Authenticate Record
+                      </span>
+                    </button>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+                      Sample IDs:
+                    </span>
+                    <button type="button" class="font-mono text-mono-sm text-light-primary underline" data-fill-cert="WDS-2026-8419">
+                      WDS-2026-8419
+                    </button>
+                    <button type="button" class="font-mono text-mono-sm text-light-primary underline" data-fill-cert="WDS-2026-7302">
+                      WDS-2026-7302
+                    </button>
+                  </div>
+                  <div id="cert-result" class="rounded-lg bg-success-container text-on-success-container p-gutter-md flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span class="font-mono text-mono-md font-bold tabular-nums" id="res-id">
+                        WDS-2026-8419 — VERIFIED ACTIVE
+                      </span>
+                      <span class="font-mono text-mono-sm">
+                        FBR NTN 3520141929089
+                      </span>
+                    </div>
+                    <p class="font-body text-body-md" id="res-desc">
+                      Graduate: Hamza Tariq • Program: 4-Month AI Digital Marketing Diploma + 3-Month Live SEO Agency Internship • Signed by Sir Ozair Sharif.
+                    </p>
+                  </div>
+                </form>
+              </div>
+            </div>
+            <div id="fbr" class="lg:col-span-5 flex">
+              <div class="w-full rounded-xl bg-light-primary text-light-on-primary p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-on-primary/70 uppercase tracking-wider" data-design-text-token="mono-sm">
+                    GOVERNMENT OF PAKISTAN
+                  </span>
+                  <h2 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">
+                    FBR Tax & Campus Legitimacy
+                  </h2>
+                  <p class="font-body text-body-md text-light-on-primary/85" data-design-text-token="body-md">
+                    Every certificate is backed by a registered legal entity with a verifiable physical digital lab on Harbanspura Road, Lahore.
+                  </p>
+                </div>
+                <div class="rounded-lg bg-light-on-primary/10 p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-on-primary/70" data-design-text-token="mono-sm">
+                    FEDERAL BOARD OF REVENUE NTN
+                  </span>
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-mono text-headline-md text-light-on-primary tabular-nums" data-design-text-token="headline-md">
+                      3520141929089
+                    </span>
+                    <button type="button" id="ntn-btn" class="rounded-md bg-light-surface text-light-primary px-3 py-1.5 font-label text-label-sm hover:bg-light-secondary hover:text-light-on-secondary transition-colors" data-copy="3520141929089">
+                      Copy NTN
+                    </button>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-gutter-xs border-t border-light-on-primary/20 pt-gutter-md">
+                  <span class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">
+                    Registrar Desk: info@webdosolutions.pk
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-on-primary/80 tabular-nums" data-design-text-token="mono-sm">
+                    Direct Phone: +92 305 5245594
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="employers" class="max-w-[1200px] mx-auto w-full px-page-margin grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="rounded-xl bg-light-surface-container-lowest p-gutter-lg border border-light-outline-variant/60 flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">
+              01 / PRACTICAL ASSESSMENT
+            </span>
+            <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+              Zero Attendance-Only Certificates
+            </h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Credentials are issued only after students pass live WordPress, SEO/AEO audit, and Meta Ads campaign evaluations.
+            </p>
+          </article>
+          <article class="rounded-xl bg-light-surface-container-lowest p-gutter-lg border border-light-outline-variant/60 flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">
+              02 / AGENCY EXPERIENCE LETTER
+            </span>
+            <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+              Verifiable 3-Month Internship
+            </h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Diploma graduates receive a separate agency experience letter confirming work on real US, UK, CA & UAE client accounts.
+            </p>
+          </article>
+          <article class="rounded-xl bg-light-surface-container-lowest p-gutter-lg border border-light-outline-variant/60 flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">
+              03 / HR BACKGROUND CHECK
+            </span>
+            <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+              Direct Employer Confirmation
+            </h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              International and local HR teams can email info@webdosolutions.pk for written verification within 24 hours.
+            </p>
+          </article>
+        </section>
+      </main>
+{% include "site::partials.footer" %}
+{% include "site::partials.drawer" %}
+    </div>
+</body></html>

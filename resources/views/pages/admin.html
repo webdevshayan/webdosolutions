@@ -1,0 +1,354 @@
+{# Admin Control Room: login card for non-admins, dashboard for admins #}<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://webdosolutions.vercel.app/admin">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <title>Admin Portal — Webdo Solutions Control Room</title>
+  {{ jsonld | safe }}
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">{{ tailwind_config | safe }}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <script src="/js/app.js" defer></script>
+  <script>window.WEBDO = {{ globals | safe }};</script>
+</head>
+<body class="bg-dark-background text-dark-on-surface font-body antialiased">
+
+{% if not admin %}
+<main class="min-h-screen flex items-center justify-center py-gutter-xl px-page-margin">
+  <div class="w-full max-w-md rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="font-mono text-mono-sm text-dark-primary uppercase tracking-wider">WEBDO CONTROL ROOM</span>
+      <h1 class="font-headline text-headline-lg text-dark-on-surface">Admin Portal</h1>
+      <p class="font-body text-body-md text-dark-on-surface-variant">CMS, admissions inbox, certificates and audit logs.</p>
+    </div>
+    <form data-auth-form="admin-login" class="flex flex-col gap-gutter-md">
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-dark-on-surface">Admin Email</span>
+        <input name="email" type="email" required placeholder="admin@webdosolutions.pk" class="rounded-md border border-dark-outline-variant bg-dark-surface px-gutter-md py-3 font-body text-body-md text-dark-on-surface">
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-dark-on-surface">Password</span>
+        <input name="password" type="password" required placeholder="Your password" class="rounded-md border border-dark-outline-variant bg-dark-surface px-gutter-md py-3 font-body text-body-md text-dark-on-surface">
+      </label>
+      <p data-auth-error hidden class="font-label text-label-lg text-dark-secondary"></p>
+      <button type="submit" class="rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-3.5 font-label text-label-lg hover:opacity-90 transition-opacity">Enter Control Room</button>
+    </form>
+    <a href="/" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface">← Back to site</a>
+  </div>
+</main>
+{% endif %}
+
+{% if admin %}
+<div data-admin class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-30 bg-dark-surface/95 border-b border-dark-outline-variant">
+    <div class="max-w-[1400px] mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-8 h-8 rounded-md bg-dark-primary text-dark-on-primary flex items-center justify-center font-headline text-title-md">W</div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-dark-on-surface">Webdo Control Room</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">{{ admin.email }}</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <a href="/" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface">View Site</a>
+        <button type="button" data-logout-btn class="rounded-md bg-transparent border border-dark-outline-variant text-dark-on-surface px-gutter-md py-2.5 font-label text-label-lg hover:bg-dark-surface-container transition-colors">Logout</button>
+      </div>
+    </div>
+    <div class="max-w-[1400px] mx-auto px-page-margin pb-gutter-sm flex flex-wrap items-center gap-gutter-sm">
+      <button type="button" data-tab="overview" class="rounded-sm bg-dark-primary text-dark-on-primary px-gutter-md py-2 font-label text-label-lg">Overview</button>
+      <button type="button" data-tab="leads" class="rounded-sm bg-transparent text-dark-on-surface-variant px-gutter-md py-2 font-label text-label-lg hover:text-dark-on-surface">Leads</button>
+      <button type="button" data-tab="enrollments" class="rounded-sm bg-transparent text-dark-on-surface-variant px-gutter-md py-2 font-label text-label-lg hover:text-dark-on-surface">Enrollments</button>
+      <button type="button" data-tab="certificates" class="rounded-sm bg-transparent text-dark-on-surface-variant px-gutter-md py-2 font-label text-label-lg hover:text-dark-on-surface">Certificates</button>
+      <button type="button" data-tab="blog" class="rounded-sm bg-transparent text-dark-on-surface-variant px-gutter-md py-2 font-label text-label-lg hover:text-dark-on-surface">Blog CMS</button>
+      <button type="button" data-tab="audit" class="rounded-sm bg-transparent text-dark-on-surface-variant px-gutter-md py-2 font-label text-label-lg hover:text-dark-on-surface">Audit Log</button>
+    </div>
+  </header>
+
+  <main class="max-w-[1400px] mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+    <section data-panel="overview" class="flex flex-col gap-gutter-lg">
+      {% if stats %}
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-gutter-lg">
+        <div class="rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-display text-display-lg-mobile text-dark-primary tabular-nums">{{ stats.newLeads }}</span>
+          <span class="font-title text-title-md text-dark-on-surface">New Leads</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">{{ stats.leads }} total in inbox</span>
+        </div>
+        <div class="rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-display text-display-lg-mobile text-dark-primary tabular-nums">{{ stats.enrollments }}</span>
+          <span class="font-title text-title-md text-dark-on-surface">Enrollments</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">portal seat requests</span>
+        </div>
+        <div class="rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-display text-display-lg-mobile text-dark-primary tabular-nums">{{ stats.certificates }}</span>
+          <span class="font-title text-title-md text-dark-on-surface">Certificates</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">verifiable records</span>
+        </div>
+        <div class="rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-display text-display-lg-mobile text-dark-primary tabular-nums">{{ stats.posts }}</span>
+          <span class="font-title text-title-md text-dark-on-surface">Blog Posts</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">playbooks published</span>
+        </div>
+        <div class="rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-display text-display-lg-mobile text-dark-primary tabular-nums">{{ stats.courses }}</span>
+          <span class="font-title text-title-md text-dark-on-surface">Courses</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">catalog entries</span>
+        </div>
+        <div class="rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-display text-display-lg-mobile text-dark-primary tabular-nums">{{ stats.users }}</span>
+          <span class="font-title text-title-md text-dark-on-surface">Portal Users</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">students + admin</span>
+        </div>
+      </div>
+      {% endif %}
+    </section>
+
+    <section data-panel="leads" hidden class="rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-lg">
+      <h2 class="font-headline text-headline-md text-dark-on-surface mb-gutter-md">Admissions Inbox</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse">
+          <thead><tr>
+            <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Name</th>
+            <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">WhatsApp</th>
+            <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Type</th>
+            <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Status</th>
+            <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Received</th>
+          </tr></thead>
+          <tbody>
+            {% for lead in lists.leads %}
+            <tr class="border-t border-dark-outline-variant/50">
+              <td class="font-body text-body-md text-dark-on-surface pr-gutter-md py-gutter-sm">{{ lead.name }}</td>
+              <td class="font-mono text-mono-sm text-dark-on-surface-variant pr-gutter-md tabular-nums">{{ lead.phone }}</td>
+              <td class="font-mono text-mono-sm text-dark-on-surface-variant pr-gutter-md uppercase">{{ lead.type }}</td>
+              <td class="pr-gutter-md">
+                <select onchange="void 0" data-action="leads" data-id="{{ lead.id }}" class="rounded-md border border-dark-outline-variant bg-dark-surface px-gutter-md py-2.5 font-body text-body-md text-dark-on-surface" data-status-select>
+                  <option value="new">new</option><option value="contacted">contacted</option><option value="converted">converted</option><option value="closed">closed</option>
+                </select>
+                <span hidden>{{ lead.status }}</span>
+              </td>
+              <td class="font-mono text-mono-sm text-dark-on-surface-variant whitespace-nowrap">{{ lead.created_at }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section data-panel="enrollments" hidden class="rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-lg">
+      <h2 class="font-headline text-headline-md text-dark-on-surface mb-gutter-md">Enrollments</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse">
+          <thead><tr>
+            <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Course</th>
+            <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Mode</th>
+            <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Status</th>
+            <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Requested</th>
+          </tr></thead>
+          <tbody>
+            {% for enrollment in lists.enrollments %}
+            <tr class="border-t border-dark-outline-variant/50">
+              <td class="font-body text-body-md text-dark-on-surface pr-gutter-md py-gutter-sm">{{ enrollment.course }}</td>
+              <td class="font-mono text-mono-sm text-dark-on-surface-variant pr-gutter-md uppercase">{{ enrollment.mode }}</td>
+              <td class="pr-gutter-md">
+                <select data-action="enrollments" data-id="{{ enrollment.id }}" class="rounded-md border border-dark-outline-variant bg-dark-surface px-gutter-md py-2.5 font-body text-body-md text-dark-on-surface">
+                  <option value="pending">pending</option><option value="active">active</option><option value="completed">completed</option>
+                </select>
+                <span hidden>{{ enrollment.status }}</span>
+              </td>
+              <td class="font-mono text-mono-sm text-dark-on-surface-variant whitespace-nowrap">{{ enrollment.created_at }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section data-panel="certificates" hidden class="flex flex-col gap-gutter-lg">
+      <div class="rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-lg">
+        <h2 class="font-headline text-headline-md text-dark-on-surface mb-gutter-md">Issue Certificate</h2>
+        <form data-cert-form class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-end">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-dark-on-surface">Student name</span>
+            <input name="studentName" required class="rounded-md border border-dark-outline-variant bg-dark-surface px-gutter-md py-2.5 font-body text-body-md text-dark-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-dark-on-surface">Program</span>
+            <input name="courseTitle" required class="rounded-md border border-dark-outline-variant bg-dark-surface px-gutter-md py-2.5 font-body text-body-md text-dark-on-surface">
+          </label>
+          <button type="submit" class="rounded-md bg-dark-primary text-dark-on-primary px-gutter-md py-2.5 font-label text-label-lg hover:opacity-90 transition-opacity">Issue &amp; Sign</button>
+        </form>
+        <p data-cert-out hidden class="font-mono text-mono-md text-dark-primary mt-gutter-md"></p>
+      </div>
+      <div class="rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-lg">
+        <h2 class="font-headline text-headline-md text-dark-on-surface mb-gutter-md">Certificate Registry</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse">
+            <thead><tr>
+              <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Certificate ID</th>
+              <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Student</th>
+              <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Program</th>
+              <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Status</th>
+              <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Action</th>
+            </tr></thead>
+            <tbody>
+              {% for certificate in lists.certificates %}
+              <tr class="border-t border-dark-outline-variant/50">
+                <td class="font-mono text-mono-sm text-dark-on-surface-variant pr-gutter-md py-gutter-sm tabular-nums">{{ certificate.cert_id }}</td>
+                <td class="font-body text-body-md text-dark-on-surface pr-gutter-md">{{ certificate.student_name }}</td>
+                <td class="font-mono text-mono-sm text-dark-on-surface-variant pr-gutter-md max-w-[280px] truncate">{{ certificate.course_title }}</td>
+                <td class="font-mono text-mono-sm text-dark-on-surface-variant pr-gutter-md uppercase">{{ certificate.status }}</td>
+                <td class="pr-gutter-md">
+                  <button type="button" data-action="certificates" data-id="{{ certificate.id }}" data-body='{"status": "{{ "active" if certificate.status == "revoked" else "revoked" }}"}' class="rounded-md bg-transparent border border-dark-outline-variant text-dark-on-surface px-gutter-md py-2.5 font-label text-label-lg hover:bg-dark-surface-container transition-colors">
+                    {{ "Restore" if certificate.status == "revoked" else "Revoke" }}
+                  </button>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section data-panel="blog" hidden class="flex flex-col gap-gutter-lg">
+      <div class="rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-lg">
+        <h2 class="font-headline text-headline-md text-dark-on-surface mb-gutter-md">Blog Posts</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse">
+            <thead><tr>
+              <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Title</th>
+              <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Slug</th>
+              <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Live</th>
+              <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Action</th>
+            </tr></thead>
+            <tbody>
+              {% for post in lists.posts %}
+              <tr class="border-t border-dark-outline-variant/50">
+                <td class="font-body text-body-md text-dark-on-surface pr-gutter-md py-gutter-sm">{{ post.title }}</td>
+                <td class="font-mono text-mono-sm text-dark-on-surface-variant pr-gutter-md">/blog/{{ post.slug }}</td>
+                <td class="font-mono text-mono-sm text-dark-on-surface-variant pr-gutter-md">{{ "YES" if post.published else "DRAFT" }}</td>
+                <td class="pr-gutter-md">
+                  <button type="button" data-action="posts" data-id="{{ post.id }}" data-method="PATCH" data-body='{"__delete": true}' class="rounded-md bg-transparent border border-dark-outline-variant text-dark-on-surface px-gutter-md py-2.5 font-label text-label-lg hover:bg-dark-surface-container transition-colors">Delete</button>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-lg">
+        <h2 class="font-headline text-headline-md text-dark-on-surface mb-gutter-md">New Playbook</h2>
+        <form data-post-form class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-dark-on-surface">Title</span>
+              <input name="title" required class="rounded-md border border-dark-outline-variant bg-dark-surface px-gutter-md py-2.5 font-body text-body-md text-dark-on-surface">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-dark-on-surface">Slug (lowercase-with-dashes)</span>
+              <input name="slug" required class="rounded-md border border-dark-outline-variant bg-dark-surface px-gutter-md py-2.5 font-body text-body-md text-dark-on-surface">
+            </label>
+          </div>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-dark-on-surface">Lead paragraph</span>
+            <textarea name="lead" rows="2" class="rounded-md border border-dark-outline-variant bg-dark-surface px-gutter-md py-2.5 font-body text-body-md text-dark-on-surface"></textarea>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-dark-on-surface">Body HTML (h2/p allowed)</span>
+            <textarea name="bodyHtml" rows="6" class="rounded-md border border-dark-outline-variant bg-dark-surface px-gutter-md py-2.5 font-mono text-body-md text-dark-on-surface"></textarea>
+          </label>
+          <button type="submit" class="rounded-md bg-dark-primary text-dark-on-primary px-gutter-md py-2.5 font-label text-label-lg hover:opacity-90 transition-opacity self-start">Publish Playbook</button>
+          <p data-post-out hidden class="font-mono text-mono-md text-dark-primary"></p>
+        </form>
+      </div>
+    </section>
+
+    <section data-panel="audit" hidden class="rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-lg">
+      <h2 class="font-headline text-headline-md text-dark-on-surface mb-gutter-md">Audit Log</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse">
+          <thead><tr>
+            <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Actor</th>
+            <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Action</th>
+            <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Entity</th>
+            <th class="text-left font-label text-label-lg text-dark-on-surface-variant pb-gutter-sm pr-gutter-md">Detail</th>
+          </tr></thead>
+          <tbody>
+            {% for entry in lists.audit %}
+            <tr class="border-t border-dark-outline-variant/50">
+              <td class="font-mono text-mono-sm text-dark-on-surface-variant pr-gutter-md py-gutter-sm">{{ entry.actor_email }}</td>
+              <td class="font-mono text-mono-sm text-dark-on-surface-variant pr-gutter-md uppercase">{{ entry.action }}</td>
+              <td class="font-mono text-mono-sm text-dark-on-surface-variant pr-gutter-md">{{ entry.entity }}{% if entry.entity_id %} #{{ entry.entity_id }}{% endif %}</td>
+              <td class="font-mono text-mono-sm text-dark-on-surface-variant pr-gutter-md max-w-[320px] truncate">{{ entry.detail if entry.detail else "—" }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+  var logoutBtn = document.querySelector("[data-logout-btn]");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", function () {
+      fetch("/api/auth/logout", { method: "POST" }).then(function () { window.location.href = "/admin"; });
+    });
+  }
+  document.querySelectorAll("[data-status-select]").forEach(function (select) {
+    select.value = select.parentElement.querySelector("span[hidden]").textContent.trim();
+    select.addEventListener("change", function () {
+      fetch("/api/admin/leads/" + select.getAttribute("data-id"), {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: select.value })
+      }).then(function () { window.location.reload(); });
+    });
+  });
+  document.querySelectorAll("select[data-action]").forEach(function (select) {
+    if (!select.hasAttribute("data-status-select")) {
+      var current = select.parentElement.querySelector("span[hidden]");
+      if (current) select.value = current.textContent.trim();
+      select.addEventListener("change", function () {
+        fetch("/api/admin/" + select.getAttribute("data-action") + "/" + select.getAttribute("data-id"), {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: select.value })
+        }).then(function () { window.location.reload(); });
+      });
+    }
+  });
+  var postForm = document.querySelector("[data-post-form]");
+  if (postForm) {
+    postForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var fd = new FormData(postForm);
+      fetch("/api/admin/posts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: fd.get("title"),
+          slug: fd.get("slug"),
+          lead: fd.get("lead"),
+          bodyHtml: fd.get("bodyHtml"),
+          cat: "seo",
+          readMinutes: 6,
+          published: true
+        })
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          if (!data.ok) throw new Error(data.error || "Failed");
+          window.location.reload();
+        })
+        .catch(function (err) { alert(err && err.message ? err.message : "Failed"); });
+    });
+  }
+</script>
+{% endif %}
+</body></html>

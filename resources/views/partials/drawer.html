@@ -1,0 +1,62 @@
+{% raw %}
+<div id="admission-drawer" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex justify-end" hidden>
+    <div class="w-full max-w-md bg-light-surface-container-lowest h-full p-gutter-xl flex flex-col justify-between gap-gutter-lg overflow-y-auto">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between">
+          <h2 id="drawer-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+            Reserve Your Seat
+          </h2>
+          <button type="button" aria-label="Close drawer" class="w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">
+              close
+            </span>
+          </button>
+        </div>
+        <p id="drawer-subtitle" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Lock your 50% concession seat or receive the Free Live Orientation WhatsApp link in 30 seconds.
+        </p>
+        <form onsubmit="submitDrawer(event)" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+              Student Full Name
+            </span>
+            <input type="text" required placeholder="e.g., Hamza Tariq" class="rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface" />
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+              WhatsApp Number
+            </span>
+            <input type="tel" required placeholder="+92 3XX XXXXXXX" class="rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-mono text-mono-md text-light-on-surface" />
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+              Preferred Track
+            </span>
+            <select class="rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface">
+              <option>
+                Online Interactive (PKR 8,000/mo)
+              </option>
+              <option>
+                Lahore Campus — Harbanspura Rd (PKR 12,000/mo)
+              </option>
+              <option>
+                Free Live Orientation First
+              </option>
+            </select>
+          </label>
+          <button type="submit" class="rounded-full bg-light-secondary text-light-on-secondary px-gutter-lg py-3.5 font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">
+              Confirm Seat & Get WhatsApp Pass
+            </span>
+          </button>
+        </form>
+        <div id="drawer-success" class="rounded-xl bg-success-container text-on-success-container p-gutter-md font-body text-body-md" hidden>
+          Seat reserved! Our Lahore Admissions Desk (+92 305 5245594) has sent your fee voucher & orientation pass on WhatsApp.
+        </div>
+      </div>
+      <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+        FBR NTN 3520141929089 • Zero Spam Guarantee
+      </p>
+    </div>
+</div>
+{% endraw %}

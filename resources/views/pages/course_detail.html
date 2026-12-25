@@ -1,0 +1,158 @@
+{# Auto-converted from Stitch design: course_detail_all_6_courses_desktop.html #}<!DOCTYPE html><html lang="en" data-view="desktop"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://webdosolutions.vercel.app/courses/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="geo.region" content="PK-PB">
+  <meta name="geo.placename" content="Lahore, Pakistan">
+  <meta name="theme-color" content="#00246E">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Webdo Solutions">
+  <meta property="og:locale" content="en_PK">
+  <meta property="og:url" content="https://webdosolutions.vercel.app/courses/">
+  <meta property="og:title" content="{{ course.title }} — Webdo Solutions">
+  <meta property="og:description" content="{{ course.desc }}">
+  <meta property="og:image" content="https://webdosolutions.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ course.title }} — Webdo Solutions">
+  <meta name="twitter:description" content="{{ course.desc }}">
+  <meta name="twitter:image" content="https://webdosolutions.vercel.app/og-image.png">
+  <title>{{ course.title }} — Webdo Solutions</title>
+  <meta name="description" content="{{ course.desc }}">
+{{ jsonld | safe }}
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">{{ tailwind_config | safe }}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <script src="/js/app.js" defer></script>
+  <script>window.WEBDO = {{ globals | safe }};</script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div class="min-h-screen flex flex-col">
+{% include "site::partials.header" %}
+      <main id="top" class="flex-1 flex flex-col gap-gutter-xl py-gutter-xl">
+        <section id="course-switcher" class="max-w-[1200px] mx-auto w-full px-page-margin">
+          <div class="rounded-xl bg-light-surface-container-low p-gutter-md border border-light-outline-variant/50 flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+              COURSE TRACK:
+            </span>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" id="c-btn-smm" class="rounded-md bg-light-primary text-light-on-primary px-3 py-1.5 font-label text-label-sm" data-select-course="smm">
+                AI Social Media
+              </button>
+              <button type="button" id="c-btn-wp" class="rounded-md bg-light-surface-container-lowest text-light-on-surface-variant px-3 py-1.5 font-label text-label-sm" data-select-course="wp">
+                WordPress Dev
+              </button>
+              <button type="button" id="c-btn-seo" class="rounded-md bg-light-surface-container-lowest text-light-on-surface-variant px-3 py-1.5 font-label text-label-sm" data-select-course="seo">
+                SEO / AEO / GEO
+              </button>
+              <button type="button" id="c-btn-video" class="rounded-md bg-light-surface-container-lowest text-light-on-surface-variant px-3 py-1.5 font-label text-label-sm" data-select-course="video">
+                AI Video & YouTube
+              </button>
+              <button type="button" id="c-btn-freelance" class="rounded-md bg-light-surface-container-lowest text-light-on-surface-variant px-3 py-1.5 font-label text-label-sm" data-select-course="freelance">
+                Freelancing + AI
+              </button>
+              <button type="button" id="c-btn-diploma" class="rounded-md bg-light-surface-container-lowest text-light-on-surface-variant px-3 py-1.5 font-label text-label-sm" data-select-course="diploma">
+                Full AI Diploma
+              </button>
+            </div>
+          </div>
+        </section>
+        <section class="max-w-[1200px] mx-auto w-full px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+            <div class="lg:col-span-7 flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span id="c-badge" class="rounded-md bg-light-secondary-container text-light-on-secondary-container px-2.5 py-1 font-mono text-mono-sm">
+                    INCLUDED IN 4-MONTH AI DIPLOMA (SAVE 40%+)
+                  </span>
+                  <span class="rounded-md bg-success-container text-on-success-container px-2.5 py-1 font-mono text-mono-sm">
+                    VERIFIED CERTIFICATE
+                  </span>
+                </div>
+                <h1 id="c-title" class="font-display text-display-lg text-light-on-surface tracking-tight leading-none text-balance" data-design-text-token="display-lg">{{ course.title }}</h1>
+                <p id="c-desc" class="font-body text-body-lg text-light-on-surface-variant max-w-xl text-pretty leading-relaxed" data-design-text-token="body-lg">{{ course.desc }}</p>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-md pt-gutter-lg border-t border-light-outline-variant/50">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span id="c-lessons" class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">{{ course.lessons }}</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+                    Hands-On Labs
+                  </span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs border-l border-light-outline-variant/40 pl-gutter-md">
+                  <span id="c-fee" class="font-headline text-headline-md text-light-secondary tabular-nums" data-design-text-token="headline-md">{{ course.fee }}</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+                    Standalone Fee
+                  </span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs border-l border-light-outline-variant/40 pl-gutter-md">
+                  <span class="font-headline text-headline-md text-success tabular-nums" data-design-text-token="headline-md">
+                    Online / LHR
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+                    Dual Mode
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div id="enroll-box" class="lg:col-span-5 flex">
+              <div class="w-full rounded-xl bg-light-primary text-light-on-primary p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-on-primary/70 uppercase tracking-wider" data-design-text-token="mono-sm">
+                    SMART TUITION COMPARISON
+                  </span>
+                  <h2 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">
+                    Standalone vs. 4-Month AI Diploma
+                  </h2>
+                  <p class="font-body text-body-md text-light-on-primary/85" data-design-text-token="body-md">
+                    Take this course standalone, or unlock all 5 core tracks + Claude AI + a guaranteed 3-month live agency internship for PKR 8,000/mo online.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-gutter-sm">
+                  <button type="button" class="w-full rounded-md bg-light-secondary text-light-on-secondary px-gutter-lg py-3.5 font-label text-label-lg hover:bg-light-surface hover:text-light-primary transition-colors" data-seat="diploma">
+                    Enroll in 4-Month AI Diploma (Best Value)
+                  </button>
+                  <button type="button" class="w-full rounded-md bg-light-on-primary/15 text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-light-on-primary/25 transition-colors" data-seat="diploma">
+                    Enroll Standalone Course Only
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="modules" class="max-w-[1200px] mx-auto w-full px-page-margin grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="rounded-xl bg-light-surface-container-lowest p-gutter-lg border border-light-outline-variant/60 flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">
+              UNIT 01
+            </span>
+            <h3 id="m1-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">{{ course.m[0].t }}</h3>
+            <p id="m1-desc" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">{{ course.m[0].d }}</p>
+          </article>
+          <article class="rounded-xl bg-light-surface-container-lowest p-gutter-lg border border-light-outline-variant/60 flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">
+              UNIT 02
+            </span>
+            <h3 id="m2-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">{{ course.m[1].t }}</h3>
+            <p id="m2-desc" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">{{ course.m[1].d }}</p>
+          </article>
+          <article class="rounded-xl bg-light-surface-container-lowest p-gutter-lg border border-light-outline-variant/60 flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">
+              UNIT 03
+            </span>
+            <h3 id="m3-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">{{ course.m[2].t }}</h3>
+            <p id="m3-desc" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">{{ course.m[2].d }}</p>
+          </article>
+        </section>
+      </main>
+{% include "site::partials.footer" %}
+{% include "site::partials.drawer" %}
+    </div>
+</body></html>

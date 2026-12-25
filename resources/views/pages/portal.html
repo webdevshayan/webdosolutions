@@ -1,0 +1,197 @@
+{# Student Portal: auth card for guests, dashboard for signed-in students #}<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://webdosolutions.vercel.app/portal">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#00246E">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <title>Student Portal — Webdo Solutions</title>
+  <meta name="description" content="Access your Webdo Solutions student portal: enrolled courses, internship milestones, verifiable certificates and your orientation seat pass.">
+  {{ jsonld | safe }}
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">{{ tailwind_config | safe }}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <script src="/js/app.js" defer></script>
+  <script>window.WEBDO = {{ globals | safe }};</script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+{% include "site::partials.header" %}
+
+<main class="flex-1 flex flex-col py-gutter-xl">
+  {% if user %}
+  <section class="max-w-[1200px] mx-auto w-full px-page-margin pt-gutter-md">
+    <div class="rounded-xl bg-light-primary text-light-on-primary p-gutter-xl flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-mono text-mono-sm text-light-on-primary/70 uppercase tracking-wider">STUDENT PORTAL • LMS ACCESS</span>
+        <h1 class="font-headline text-headline-lg text-light-on-primary">Welcome back, {{ user.name }}.</h1>
+        <p class="font-body text-body-md text-light-on-primary/85">Your courses, internship milestones and certificates — all verified under FBR NTN 3520141929089.</p>
+      </div>
+      <form method="post" action="/api/auth/logout" data-logout>
+        <button type="button" data-logout-btn class="rounded-md bg-light-on-primary text-light-primary px-gutter-md py-2.5 font-label text-label-lg hover:bg-light-surface-container-lowest transition-colors duration-state-change">Logout</button>
+      </form>
+    </div>
+  </section>
+
+  {% if data %}
+  <section class="max-w-[1200px] mx-auto w-full px-page-margin mt-section flex flex-col gap-gutter-md">
+    <div class="flex items-center justify-between">
+      <h2 class="font-headline text-headline-lg text-light-on-surface">My Courses &amp; Internship</h2>
+      <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">FBR REGISTERED</span>
+    </div>
+    {% if data.enrollments | length > 0 %}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      {% for enrollment in data.enrollments %}
+      <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div>
+            <h3 class="font-title text-title-lg text-light-on-surface">{{ enrollment.course_key }}</h3>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant mt-gutter-xs">{{ enrollment.mode | upper }} ENROLLMENT</p>
+          </div>
+          <span class="rounded-full px-3 py-1 font-mono text-mono-sm uppercase tracking-wide bg-light-secondary-container text-light-on-secondary-container">{{ enrollment.status }}</span>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant">Your cohort materials open as soon as admissions confirms this seat.</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="font-body text-body-lg text-light-on-surface-variant">No enrollments yet — reserve your seat from any course page or the drawer.</p>
+    {% endif %}
+  </section>
+
+  <section class="max-w-[1200px] mx-auto w-full px-page-margin mt-section flex flex-col gap-gutter-md">
+    <h2 class="font-headline text-headline-lg text-light-on-surface">My Certificates</h2>
+    {% if data.certificates | length > 0 %}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      {% for certificate in data.certificates %}
+      <div class="rounded-xl bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-gutter-md">
+        <span class="font-mono text-mono-sm text-light-on-primary/70">VERIFIED WEBDO CERTIFICATE</span>
+        <span class="font-mono text-mono-md text-light-on-primary tabular-nums">{{ certificate.cert_id }}</span>
+        <p class="font-body text-body-md text-light-on-primary/90">{{ certificate.course_title }}</p>
+        <div class="flex items-center justify-between pt-gutter-sm border-t border-light-on-primary/20">
+          <span class="rounded-full px-3 py-1 font-mono text-mono-sm uppercase tracking-wide bg-light-primary-container text-light-on-primary">{{ certificate.status }}</span>
+          <a href="/verify-certificate" class="font-label text-label-lg text-light-on-primary hover:underline">Public verification →</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="font-body text-body-lg text-light-on-surface-variant">Certificates appear here once your program milestones are signed off by Sir Ozair Sharif.</p>
+    {% endif %}
+  </section>
+
+  <section class="max-w-[1200px] mx-auto w-full px-page-margin mt-section flex flex-col gap-gutter-md">
+    <h2 class="font-headline text-headline-lg text-light-on-surface">Orientation Seat Pass</h2>
+    {% if data.leads | length > 0 %}
+    <div class="flex flex-col gap-gutter-md">
+      {% for lead in data.leads %}
+      <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div>
+          <p class="font-label text-label-lg text-light-on-surface">Free Live Orientation — {{ lead.mode | upper }}</p>
+          <p class="font-body text-body-md text-light-on-surface-variant">Our admissions desk will WhatsApp your pass from +92 305 5245594.</p>
+        </div>
+        <span class="rounded-full px-3 py-1 font-mono text-mono-sm uppercase tracking-wide bg-success-container text-on-success-container">{{ lead.status }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="font-body text-body-lg text-light-on-surface-variant">No seat reserved yet — <button type="button" data-seat="orientation" class="font-label text-label-lg text-light-primary hover:underline">reserve a free orientation seat</button>.</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  <section class="max-w-[1200px] mx-auto w-full px-page-margin mt-section flex flex-col gap-gutter-md">
+    <h2 class="font-headline text-headline-lg text-light-on-surface">Add Another Course</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+      {% for course in globals.courses %}
+      {% if course.key != "diploma" %}
+      <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-sm">
+        <span class="font-mono text-mono-sm text-light-secondary">{{ course.lessons | upper }} • {{ course.fee | upper }}</span>
+        <h3 class="font-title text-title-lg text-light-on-surface">{{ course.title }}</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant">{{ course.desc }}</p>
+        <button type="button" data-seat="diploma" class="mt-gutter-sm self-start rounded-md bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change">Enroll via Admissions</button>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</main>
+
+{% if not user %}
+<section class="max-w-[440px] mx-auto w-full px-page-margin py-gutter-xl">
+  <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-xl flex flex-col gap-gutter-lg">
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="font-mono text-mono-sm text-light-secondary uppercase tracking-wider">WEBDO INSTITUTE LMS</span>
+      <h1 class="font-headline text-headline-lg text-light-on-surface">Student Portal</h1>
+      <p class="font-body text-body-md text-light-on-surface-variant">Access your enrolled courses, internship milestones and verifiable certificates.</p>
+    </div>
+    <div class="flex gap-gutter-sm">
+      <button type="button" data-auth-tab="login" class="flex-1 rounded-md bg-light-primary text-light-on-primary px-gutter-md py-2.5 font-label text-label-lg">Login</button>
+      <button type="button" data-auth-tab="register" class="flex-1 rounded-md bg-transparent text-light-on-surface-variant px-gutter-md py-2.5 font-label text-label-lg hover:text-light-on-surface">Create Account</button>
+    </div>
+    <form data-auth-form="login" class="flex flex-col gap-gutter-md">
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-light-on-surface">Email</span>
+        <input type="email" name="email" required placeholder="you@example.com" class="rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface">
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-light-on-surface">Password</span>
+        <input type="password" name="password" required placeholder="Your password" class="rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface">
+      </label>
+      <p data-auth-error hidden class="font-label text-label-lg text-light-secondary"></p>
+      <button type="submit" class="rounded-full bg-light-secondary text-light-on-secondary px-gutter-lg py-3.5 font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change">Login to Portal</button>
+    </form>
+    <form data-auth-form="register" hidden class="flex flex-col gap-gutter-md">
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-light-on-surface">Full Name</span>
+        <input type="text" name="name" required placeholder="e.g., Hamza Tariq" class="rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface">
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-light-on-surface">WhatsApp Number</span>
+        <input type="tel" name="phone" required placeholder="+92 3XX XXXXXXX" class="rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface">
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-light-on-surface">Email</span>
+        <input type="email" name="email" required placeholder="you@example.com" class="rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface">
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-light-on-surface">Password</span>
+        <input type="password" name="password" required placeholder="8+ characters" class="rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface">
+      </label>
+      <p data-auth-error hidden class="font-label text-label-lg text-light-secondary"></p>
+      <button type="submit" class="rounded-full bg-light-secondary text-light-on-secondary px-gutter-lg py-3.5 font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change">Create My Account</button>
+    </form>
+    <p class="font-body text-body-md text-light-on-surface-variant">Demo student: <span class="font-mono text-mono-sm">demo@webdosolutions.pk / student123</span></p>
+    <p class="font-body text-body-md text-light-on-surface-variant">Just exploring? <a href="/" class="font-label text-label-lg text-light-primary hover:underline">Back to the institute site</a></p>
+  </div>
+</section>
+{% endif %}
+
+<script>
+  document.querySelectorAll("[data-auth-tab]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var tab = btn.getAttribute("data-auth-tab");
+      document.querySelectorAll("[data-auth-tab]").forEach(function (b) {
+        b.className = b === btn
+          ? "flex-1 rounded-md bg-light-primary text-light-on-primary px-gutter-md py-2.5 font-label text-label-lg"
+          : "flex-1 rounded-md bg-transparent text-light-on-surface-variant px-gutter-md py-2.5 font-label text-label-lg hover:text-light-on-surface";
+      });
+      document.querySelectorAll("[data-auth-form]").forEach(function (form) {
+        form.hidden = form.getAttribute("data-auth-form") !== tab;
+      });
+    });
+  });
+  var logoutBtn = document.querySelector("[data-logout-btn]");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", function () {
+      fetch("/api/auth/logout", { method: "POST" }).then(function () { window.location.href = "/"; });
+    });
+  }
+</script>
+{% include "site::partials.footer" %}
+{% include "site::partials.drawer" %}
+</body></html>

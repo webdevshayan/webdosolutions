@@ -1,0 +1,100 @@
+{# Auto-converted from Stitch design: blog_article_reader_desktop.html #}<!DOCTYPE html><html lang="en" data-view="desktop"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://webdosolutions.vercel.app/blog/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="geo.region" content="PK-PB">
+  <meta name="geo.placename" content="Lahore, Pakistan">
+  <meta name="theme-color" content="#00246E">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Webdo Solutions">
+  <meta property="og:locale" content="en_PK">
+  <meta property="og:url" content="https://webdosolutions.vercel.app/blog/">
+  <meta property="og:title" content="{{ post.title }} — Webdo Solutions Blog">
+  <meta property="og:description" content="{{ post.lead }}">
+  <meta property="og:image" content="https://webdosolutions.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ post.title }} — Webdo Solutions Blog">
+  <meta name="twitter:description" content="{{ post.lead }}">
+  <meta name="twitter:image" content="https://webdosolutions.vercel.app/og-image.png">
+  <title>{{ post.title }} — Webdo Solutions Blog</title>
+  <meta name="description" content="{{ post.lead }}">
+{{ jsonld | safe }}
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">{{ tailwind_config | safe }}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <script src="/js/app.js" defer></script>
+  <script>window.WEBDO = {{ globals | safe }};</script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div class="min-h-screen flex flex-col">
+{% include "site::partials.header" %}
+      <main id="top" class="flex-1 flex flex-col gap-gutter-xl py-gutter-xl">
+        <section id="switcher" class="max-w-[1200px] mx-auto w-full px-page-margin">
+          <div class="rounded-xl bg-light-surface-container-low p-gutter-md border border-light-outline-variant/50 flex flex-wrap items-center justify-between gap-gutter-md">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+              SELECT PLAYBOOK:
+            </span>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" id="art-btn-aeo" class="rounded-md bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-sm" data-select-article="aeo">
+                SEO to AEO & GEO
+              </button>
+              <button type="button" id="art-btn-meta" class="rounded-md bg-light-surface-container-lowest text-light-on-surface-variant px-gutter-md py-2 font-label text-label-sm hover:text-light-on-surface" data-select-article="meta">
+                High-ROAS Meta Ads PK
+              </button>
+              <button type="button" id="art-btn-skills" class="rounded-md bg-light-surface-container-lowest text-light-on-surface-variant px-gutter-md py-2 font-label text-label-sm hover:text-light-on-surface" data-select-article="skills">
+                Top Freelancing Skills 2026
+              </button>
+            </div>
+          </div>
+        </section>
+        <section id="article-body" class="max-w-[1200px] mx-auto w-full px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <article class="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm border-b border-light-outline-variant/50 pb-gutter-lg">
+              <span id="art-meta" class="font-mono text-mono-sm text-light-secondary uppercase tracking-wider" data-design-text-token="mono-sm">{{ post.meta }}</span>
+              <h1 id="art-title" class="font-display text-display-lg text-light-on-surface tracking-tight leading-none text-balance" data-design-text-token="display-lg">{{ post.title }}</h1>
+              <p id="art-lead" class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">{{ post.lead }}</p>
+            </div>
+            <div id="art-content" class="flex flex-col gap-gutter-md font-body text-body-md text-light-on-surface-variant leading-relaxed">{{ post.body_html | safe }}</div>
+          </article>
+          <aside id="author" class="lg:col-span-4 flex flex-col gap-gutter-lg">
+            <div class="rounded-xl bg-light-surface-container-lowest p-gutter-lg border border-light-outline-variant/60 flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-primary uppercase tracking-wider" data-design-text-token="mono-sm">
+                KEY TAKEAWAYS
+              </span>
+              <ul id="art-bullets" class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">{{ post.bullets_html | safe }}</ul>
+            </div>
+            <div class="rounded-xl bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <img src="/images/ozair-sharif.png" alt="Sir Ozair Sharif" class="w-14 h-14 rounded-lg object-cover shrink-0" />
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">
+                    Sir Ozair Sharif
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-on-primary/75" data-design-text-token="mono-sm">
+                    Founder, Webdo Solutions
+                  </span>
+                </div>
+              </div>
+              <p class="font-body text-body-md text-light-on-primary/85" data-design-text-token="body-md">
+                Learn this entire workflow hands-on in our 4-Month AI Digital Marketing Diploma + 3-Month Live Agency Internship.
+              </p>
+              <a href="#top" class="rounded-md bg-light-surface text-light-primary px-gutter-md py-3 text-center font-label text-label-lg hover:bg-light-secondary hover:text-light-on-secondary transition-colors">
+                Enroll from PKR 8,000/mo
+              </a>
+            </div>
+          </aside>
+        </section>
+      </main>
+{% include "site::partials.footer" %}
+{% include "site::partials.drawer" %}
+    </div>
+</body></html>

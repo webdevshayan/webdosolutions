@@ -25,6 +25,11 @@ const FILES: &[(&str, &str)] = &[
     ("images/ozair-sharif.png", "image/png"),
     ("images/orientation-thumb.jpg", "image/jpeg"),
     ("images/webdo-logo.png", "image/png"),
+    // New Stitch redesign assets: the interactive behavior layer and the
+    // generated campus photography.
+    ("js/app.js", "application/javascript; charset=utf-8"),
+    ("images/campus.jpg", "image/jpeg"),
+    ("images/agency.jpg", "image/jpeg"),
 ];
 
 /// Serve one embedded file, or 404 when the path is not in the allowlist.
@@ -57,6 +62,18 @@ pub async fn logo() -> laravel::Result<Response> {
 
 pub async fn og_image() -> laravel::Result<Response> {
     serve("og-image.png").await
+}
+
+pub async fn app_js() -> laravel::Result<Response> {
+    serve("js/app.js").await
+}
+
+pub async fn campus_photo() -> laravel::Result<Response> {
+    serve("images/campus.jpg").await
+}
+
+pub async fn agency_photo() -> laravel::Result<Response> {
+    serve("images/agency.jpg").await
 }
 
 pub async fn robots_txt() -> laravel::Result<Response> {
