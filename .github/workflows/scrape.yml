@@ -191,4 +191,4 @@ jobs:
                   git checkout -B scrape-data
                   git add -f scraped
                   git commit -m "scrape3: bundles, chunk walk, media mirror, API dumps $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing to commit"
-                  git push origin scrape-data
+                  git push -f origin scrape-data
