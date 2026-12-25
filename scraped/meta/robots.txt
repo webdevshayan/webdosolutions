@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /webdo/
+Disallow: /admin/
+Disallow: /dashboard/
+
+Sitemap: https://webdosolutions.net/sitemap.xml
