@@ -24,8 +24,8 @@ pub fn routes(route: &mut Router) {
     route.get("/logo.png", assets::logo);
     route.get("/og-image.png", assets::og_image);
     route.get("/robots.txt", assets::robots_txt);
-    route.get("/sitemap.xml", assets::sitemap_xml_handler);
-    route.get("/llms.txt", assets::llms_txt_handler);
+    route.get("/sitemap.xml", assets::sitemap_xml);
+    route.get("/llms.txt", assets::llms_txt);
 
     // Health check, Laravel convention: GET /up answers 200 when the
     // application is reachable.

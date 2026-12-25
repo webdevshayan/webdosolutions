@@ -9,8 +9,6 @@
 use include_dir::{Dir, include_dir};
 use laravel::http::Response;
 
-use crate::content::{PAGES, PHONE, SITE_NAME, SITE_URL};
-
 pub static PUBLIC: Dir = include_dir!("$CARGO_MANIFEST_DIR/public");
 
 /// `(embedded path, content type)` for exactly the URLs the site exposes.
@@ -55,76 +53,14 @@ pub async fn og_image() -> laravel::Result<Response> {
     serve("og-image.png").await
 }
 
-/// Generated from [`crate::content::PAGES`], so a new page is crawlable the
-/// moment its route exists.
-pub fn sitemap_xml() -> String {
-    let today = "2026-12-25";
-    let mut out = String::from(
-        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n",
-    );
-    for (path, _) in PAGES {
-        let priority = if path == "/" { "1.0" } else { "0.9" };
-        out.push_str(&format!(
-            "  <url><loc>{SITE_URL}{path}</loc><lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>{priority}</priority></url>\n",
-            path = if path == "/" { "/" } else { path },
-        ));
-    }
-    out.push_str("</urlset>\n");
-    out
-}
-
-/// Answer-engine optimization: a plain-language brief of the institute,
-/// generated from the Oxleaf-style content declarations in src/content.rs.
-pub fn llms_txt() -> String {
-    format!(
-        r#"# {SITE_NAME}
-
-> AI digital marketing institute and live agency in Lahore, Pakistan. A 4-month AI Digital Marketing Diploma (PKR 8,000/mo online, PKR 12,000/mo at the Lahore campus) bundled with a 3-month live SEO agency internship. FBR-registered, 4.9★ across 120+ Google & video reviews, 100+ projects for US/UK/CA/UAE clients.
-
-- Canonical site: {SITE_URL}
-- Sitemap: {SITE_URL}/sitemap.xml
-
-## Contact
-
-- Phone / WhatsApp: {PHONE}
-- Email: info@webdosolutions.pk
-- Campus: Harbanspura Road, Lahore (Mon–Sat, 9 AM – 7 PM PKT)
-- FBR NTN: 3520141929089
-
-## Programs
-
-- 4-Month AI Digital Marketing Diploma: {SITE_URL}/ai-diploma
-- All certified courses & the B2B marketing track: {SITE_URL}/courses
-- Free live orientation class (seat reservation): {SITE_URL}/orientation
-- About, Lahore campus & FBR verification: {SITE_URL}/about
-
-## Trust
-
-FBR NTN 3520141929089 · 4.9★ across 120+ reviews · Harbanspura Road Lahore campus · guaranteed 3-month agency internship · monthly installments, no hidden fees.
-"#
-    )
-}
-
 pub async fn robots_txt() -> laravel::Result<Response> {
-    let body = format!("User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n");
-    text_response(&body)
+    serve("robots.txt").await
 }
 
-pub async fn sitemap_xml_handler() -> laravel::Result<Response> {
-    text_response(&sitemap_xml())
+pub async fn sitemap_xml() -> laravel::Result<Response> {
+    serve("sitemap.xml").await
 }
 
-pub async fn llms_txt_handler() -> laravel::Result<Response> {
-    text_response(&llms_txt())
-}
-
-fn text_response(body: &str) -> laravel::Result<Response> {
-    Ok(Response::new(
-        axum::response::Response::builder()
-            .status(axum::http::StatusCode::OK)
-            .header("Content-Type", "text/plain; charset=utf-8")
-            .header("Cache-Control", "public, max-age=3600")
-            .body(axum::body::Body::from(body.to_string()))
-            .expect("static response parts"),
-    ))
+pub async fn llms_txt() -> laravel::Result<Response> {
+    serve("llms.txt").await
 }

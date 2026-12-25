@@ -57,6 +57,28 @@ fn original_uri(method: &str, route: &str) -> String {
     }
 }
 
+/// Percent-decode a rewrite parameter (Vercel may encode `/` as `%2F` in the
+/// destination query). Only `%XX` sequences are touched; everything else is
+/// preserved byte-for-byte.
+fn pct_decode(value: &str) -> String {
+    let bytes = value.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'%' && i + 2 < bytes.len() {
+            let hex = &bytes[i + 1..i + 3];
+            if let Ok(code) = u8::from_str_radix(std::str::from_utf8(hex).unwrap_or(""), 16) {
+                out.push(code);
+                i += 3;
+                continue;
+            }
+        }
+        out.push(bytes[i]);
+        i += 1;
+    }
+    String::from_utf8(out).unwrap_or_else(|_| value.to_string())
+}
+
 fn not_found() -> Result<Response<ResponseBody>, Error> {
     Ok(Response::builder()
         .status(404u16)
@@ -79,6 +101,7 @@ async fn handler(req: Request) -> Result<Response<ResponseBody>, Error> {
         // Direct hits on /api/index carry no rewrite parameters.
         return not_found();
     };
+    let route = pct_decode(&route);
 
     let (parts, body) = req.into_parts();
     // Vercel and uptime checkers send HEAD; axum answers it for GET routes.
@@ -137,6 +160,13 @@ mod tests {
         assert_eq!(original_uri("GET", "/robots.txt"), "/robots.txt");
         assert_eq!(original_uri("GET", "/sitemap.xml"), "/sitemap.xml");
         assert_eq!(original_uri("GET", "/llms.txt"), "/llms.txt");
+    }
+
+    #[test]
+    fn percent_encoded_asset_paths_decode() {
+        assert_eq!(original_uri("GET", &pct_decode("%2Frobots.txt")), "/robots.txt");
+        assert_eq!(pct_decode("/llms.txt"), "/llms.txt");
+        assert_eq!(pct_decode("plain"), "plain");
     }
 
     #[test]
