@@ -1,0 +1,67 @@
+name: Deploy to Vercel
+
+on:
+    push:
+        branches: [main]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: vercel-production
+    cancel-in-progress: false
+
+# Credentials live in repo Settings > Secrets and variables > Actions:
+#   VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
+# Never echoed, never printed, referenced only through ${{ secrets.* }}.
+
+jobs:
+    deploy:
+        name: Production deploy
+        runs-on: ubuntu-latest
+        env:
+            VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+            VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        steps:
+            - uses: actions/checkout@v7
+
+            - name: Update stable toolchain
+              run: rustup update stable --no-self-update
+
+            # `vercel build` outside Vercel's own builders (a prebuilt
+            # deployment) cross-compiles for Linux with `cargo zigbuild`
+            # (zig is the linker). The runner ships cargo but not the
+            # cargo-zigbuild subcommand, so install it plus zig first and
+            # make sure both land on PATH; the trailing version check fails
+            # this step loudly if cargo still cannot find zigbuild.
+            - name: Install cargo-zigbuild and zig
+              run: |
+                  pip3 install --quiet cargo-zigbuild ziglang \
+                      || pip3 install --quiet --break-system-packages cargo-zigbuild ziglang
+                  BIN_DIR="$(python3 -m site --user-base 2>/dev/null)/bin"
+                  # pip's scripts directory only reaches this step's shell
+                  # through an explicit export; GITHUB_PATH appends take
+                  # effect from the next step on, so export here AND record
+                  # for the `vercel build` step that runs cargo zigbuild.
+                  export PATH="$HOME/.cargo/bin:$HOME/.local/bin:$BIN_DIR:$PATH"
+                  rustup target add x86_64-unknown-linux-gnu
+                  command -v cargo-zigbuild
+                  # cargo-zigbuild finds zig through the ziglang Python
+                  # module (recent wheels no longer put `zig` on PATH).
+                  python3 -m ziglang version
+                  for dir in "$BIN_DIR" "$HOME/.local/bin" "$HOME/.cargo/bin"; do
+                      [ -d "$dir" ] && echo "$dir" >> "$GITHUB_PATH"
+                  done
+
+            - name: Install Vercel CLI
+              run: npm install -g vercel@latest
+
+            - name: Pull Vercel environment
+              run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+            - name: Build
+              run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+            - name: Deploy to production
+              run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
+  "env": {
+    "APP_ENV": "production",
+    "APP_DEBUG": "false",
+    "APP_URL": "https://webdosolutions.vercel.app"
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/api/index?route=home" },
+    { "source": "/courses", "destination": "/api/index?route=courses" },
+    { "source": "/ai-diploma", "destination": "/api/index?route=diploma" },
+    { "source": "/about", "destination": "/api/index?route=about" },
+    { "source": "/orientation", "destination": "/api/index?route=orientation" },
+    { "source": "/up", "destination": "/api/index?route=up" },
+    { "source": "/favicon.png", "destination": "/api/index?route=/favicon.png" },
+    { "source": "/logo.png", "destination": "/api/index?route=/logo.png" },
+    { "source": "/og-image.png", "destination": "/api/index?route=/og-image.png" },
+    { "source": "/robots.txt", "destination": "/api/index?route=/robots.txt" },
+    { "source": "/sitemap.xml", "destination": "/api/index?route=/sitemap.xml" },
+    { "source": "/llms.txt", "destination": "/api/index?route=/llms.txt" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}
