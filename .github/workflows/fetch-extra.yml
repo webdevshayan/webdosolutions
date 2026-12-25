@@ -1,0 +1,51 @@
+# One-off: fetch remaining media referenced by the SPA bundle from
+# webdosolutions.com (WP uploads) and ImageKit. Commits into scraped/media/.
+
+name: Fetch extra media
+
+on:
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+concurrency:
+    group: scrape
+    cancel-in-progress: false
+
+jobs:
+    fetch:
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  ref: main
+            - run: git fetch origin scrape-data && git checkout origin/scrape-data -- scraped
+            - name: Download extra assets
+              run: |
+                  UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/126 Safari/537.36"
+                  for u in \
+                    "https://webdosolutions.com/wp-content/uploads/2026/09/Untitled-design-1.png" \
+                    "https://webdosolutions.com/wp-content/uploads/2023/04/WEBDO-2.png" \
+                    "https://webdosolutions.com/wp-content/uploads/2026/09/Freelaning-Course.jpg" \
+                    "https://ik.imagekit.io/nuoio4rwrj/FeeSlips/receipt-sample-1_IwS1ctlJt.png" \
+                    "https://img.youtube.com/vi/XwMlnPSXlSY/maxresdefault.jpg" \
+                    "https://webdosolutions.net/site.webmanifest" \
+                    "https://webdosolutions.net/favicon-32x32.png" \
+                    "https://webdosolutions.net/favicon-16x16.png" \
+                    "https://webdosolutions.net/apple-touch-icon.png" ; do
+                    f="scraped/media/$(basename "$u")"
+                    [ -f "$f" ] && continue
+                    curl -sSL --compressed --retry 2 --max-time 120 -A "$UA" "$u" -o "$f" || true
+                    sz=$(stat -c%s "$f" 2>/dev/null || echo 0)
+                    [ "$sz" -lt 200 ] && rm -f "$f" && echo "skip tiny/failed: $u ($sz b)" || echo "OK $f ($sz b)"
+                  done
+            - name: Commit
+              run: |
+                  git config user.name "webdevshayan"
+                  git config user.email "webdevshayan@gmail.com"
+                  git checkout -B scrape-data
+                  git add -f scraped
+                  git commit -m "scrape: extra media (WP uploads, ImageKit, favicons)" || echo "nothing to commit"
+                  git push -f origin scrape-data
