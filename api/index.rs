@@ -103,13 +103,28 @@ async fn handler(req: Request) -> Result<Response<ResponseBody>, Error> {
     };
     let route = pct_decode(&route);
 
+    // Forward every other query parameter (e.g. /api/verify?id=…) onto the
+    // reconstructed URI, so handlers see the visitor's full query string.
+    let rest: Vec<String> = req
+        .uri()
+        .query()
+        .unwrap_or_default()
+        .split('&')
+        .filter(|kv| !kv.is_empty() && kv.split('=').next() != Some("route"))
+        .map(|kv| kv.to_string())
+        .collect();
+
     let (parts, body) = req.into_parts();
     // Vercel and uptime checkers send HEAD; axum answers it for GET routes.
     let method = match parts.method {
         http::Method::HEAD => "GET".to_string(),
         ref other => other.as_str().to_string(),
     };
-    let uri = original_uri(method.as_str(), route.as_str());
+    let mut uri = original_uri(method.as_str(), route.as_str());
+    if !rest.is_empty() {
+        uri.push('?');
+        uri.push_str(&rest.join("&"));
+    }
 
     // The body is fully buffered before dispatch, then rebuilt on the
     // application's own body type, so the router sees the visitor's method,
