@@ -176,12 +176,7 @@ mod tests {
 
     #[test]
     fn fees_match_the_live_site() {
-        let by_slug = |slug: &str| {
-            PROGRAMS
-                .iter()
-                .find(|p| p.slug == slug)
-                .expect("declared program")
-        };
+        let by_slug = |slug: &str| PROGRAMS.iter().find(|p| p.slug == slug).expect("declared program");
         assert_eq!(by_slug("ai-social-media-marketing").fee_pkr, 10_000);
         assert_eq!(by_slug("wordpress-website-development").fee_pkr, 10_000);
         assert_eq!(by_slug("seo-aeo-geo-blogging-guest-posting").fee_pkr, 18_000);
