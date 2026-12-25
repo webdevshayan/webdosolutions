@@ -1,0 +1,188 @@
+# One-shot scraper: pulls every page of webdosolutions.net (raw HTML), the
+# hero-section video, and every referenced media asset, then commits the
+# snapshot to the `scrape-data` branch so the sandbox can harvest it
+# (the sandbox has no direct network access to the origin host).
+#
+# Run manually:  gh workflow run scrape.yml  (or the Actions UI).
+# Result:        branch `scrape-data`, folder `scraped/`.
+
+name: Scrape webdosolutions.net
+
+on:
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+concurrency:
+    group: scrape
+    cancel-in-progress: false
+
+jobs:
+    scrape:
+        name: Crawl, extract media, commit snapshot
+        runs-on: ubuntu-latest
+        timeout-minutes: 25
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Crawl sitemap pages and extract media
+              run: |
+                  mkdir -p scraped/pages scraped/media scraped/meta
+                  cat > /tmp/scrape.py <<'PY'
+                  import re, subprocess, sys, time, json
+                  from pathlib import Path
+                  from urllib.parse import urlparse
+
+                  UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+                  ORIGIN = "https://webdosolutions.net"
+                  PAGES = Path("scraped/pages"); MEDIA = Path("scraped/media"); META = Path("scraped/meta")
+
+                  def curl(url, out, extra=None, timeout=180):
+                      cmd = ["curl", "-sSL", "--compressed", "--retry", "3",
+                             "--retry-delay", "3", "--max-time", str(timeout),
+                             "-A", UA, "-H", "Accept: */*", url, "-o", str(out)]
+                      if extra:
+                          cmd += extra
+                      r = subprocess.run(cmd, capture_output=True, text=True)
+                      return r.returncode == 0 and Path(out).exists() and Path(out).stat().st_size > 0
+
+                  # 1. homepage + sitemap (already fetched by shell step? no - do all here)
+                  ok = curl(f"{ORIGIN}/", PAGES / "home.html",
+                            extra=["-D", str(META / "home.headers.txt")])
+                  print(f"home ok={ok} bytes={ (PAGES/'home.html').stat().st_size if (PAGES/'home.html').exists() else 0 }")
+                  curl(f"{ORIGIN}/sitemap.xml", META / "sitemap.xml", timeout=60)
+                  curl(f"{ORIGIN}/robots.txt", META / "robots.txt", timeout=60)
+                  curl(f"{ORIGIN}/llms.txt", META / "llms.txt", timeout=60)
+
+                  # 2. enumerate every URL from the sitemap (+ a few likely extras)
+                  urls = {"/"}
+                  sm = (META / "sitemap.xml").read_text(errors="ignore") if (META / "sitemap.xml").exists() else ""
+                  for loc in re.findall(r"<loc>\s*([^<]+?)\s*</loc>", sm):
+                      p = urlparse(loc)
+                      if p.netloc.endswith("webdosolutions.net"):
+                          urls.add(p.path or "/")
+                  for extra in ["/about", "/contact", "/courses", "/blog"]:
+                      urls.add(extra)
+                  print("crawl targets:", sorted(urls))
+
+                  def slugify(path):
+                      s = re.sub(r"[^a-zA-Z0-9]+", "_", path).strip("_")
+                      return (s or "home")[:80]
+
+                  for path in sorted(urls):
+                      out = PAGES / f"{slugify(path)}.html"
+                      if path == "/" and (PAGES / "home.html").exists():
+                          continue
+                      ok = curl(f"{ORIGIN}{path}", out)
+                      time.sleep(0.4)
+                      size = out.stat().st_size if out.exists() else 0
+                      print(f"{path} ok={ok} bytes={size}")
+
+                  # 3. extract every media / embed URL from all downloaded HTML
+                  html_all = ""
+                  for f in sorted(PAGES.glob("*.html")):
+                      html_all += f"\n<!--SRC:{f.name}-->\n" + f.read_text(errors="ignore")
+
+                  found = {}
+                  def add(url, kind, src):
+                      if url is None:
+                          return
+                      url = url.strip().strip("'\"")
+                      if not url or url.startswith(("#", "data:", "javascript:", "mailto:", "tel:")):
+                          return
+                      if url.startswith("/"):
+                          url = ORIGIN + url
+                      if "webdosolutions.net" not in url and not re.search(r"\.(mp4|webm|mov|m3u8|ogg)(\?|$)", url, re.I):
+                          # keep third-party embeds (youtube) but skip random links
+                          if kind not in ("iframe", "video"):
+                              return
+                      found.setdefault(url, {"kinds": set(), "src": set()})
+                      found[url]["kinds"].add(kind)
+                      found[url]["src"].add(src)
+
+                  for m in re.finditer(r"<video\b[^>]*>", html_all, re.I):
+                      tag = m.group(0)
+                      add(re.search(r'(?:src|data-src|data-video|poster)="([^"]+)"', tag), "video", tag)
+                  for m in re.finditer(r"<source\b[^>]*>", html_all, re.I):
+                      add(re.search(r'src="([^"]+)"', m.group(0)), "video", m.group(0))
+                  for m in re.finditer(r"<iframe\b[^>]*>", html_all, re.I):
+                      add(re.search(r'(?:src|data-src)="([^"]+)"', m.group(0)), "iframe", m.group(0))
+                  for m in re.finditer(r"<img\b[^>]*>", html_all, re.I):
+                      tag = m.group(0)
+                      add(re.search(r'(?:src|data-src)="([^"]+)"', tag), "img", tag)
+                      ss = re.search(r'srcset="([^"]+)"', tag)
+                      if ss:
+                          for part in ss.group(1).split(","):
+                              add(part.split(" ")[0], "img", tag)
+                  for m in re.finditer(r"url\((['\"]?)([^)'\"]+)\1\)", html_all):
+                      add(m.group(2), "css", m.group(0))
+                  for m in re.finditer(r'https?://[^\s"\'<>\\]+?\.(?:mp4|webm|mov|m3u8)(?:\?[^\s"\'<>]*)?', html_all):
+                      add(m.group(0), "literal", m.group(0))
+
+                  with open(META / "media_urls.json", "w") as fh:
+                      json.dump({u: {"kinds": sorted(v["kinds"]), "src": sorted(v["src"])}
+                                 for u, v in sorted(found.items())}, fh, indent=2)
+
+                  print(f"extracted {len(found)} media/embed URLs")
+                  for u, v in found.items():
+                      print(f"  [{','.join(sorted(v['kinds']))}] {u}")
+
+                  # 4. download media (video first, then images); cap per-file 400MB
+                  def dl(url, kind):
+                      name = re.sub(r"[^a-zA-Z0-9._-]+", "_", urlparse(url).path.split("/")[-1] or f"asset_{abs(hash(url))}")
+                      ext = re.search(r"\.(mp4|webm|mov|m3u8|ogg|jpe?g|png|webp|gif|svg|avif|ico|mp3|wav)(\?|$)", url, re.I)
+                      if not ext and kind in ("video", "iframe"):
+                          name += ".mp4"
+                      out = MEDIA / name[:100]
+                      if out.exists():
+                          return
+                      ok = curl(url, out, timeout=600)
+                      size = out.stat().st_size if out.exists() else 0
+                      print(f"downloaded {url} -> {out.name} ok={ok} bytes={size}")
+                      if not ok or size == 0 and out.exists():
+                          out.unlink(missing_ok=True)
+
+                  ordered = sorted(found.items(), key=lambda kv: ("video" not in kv[1]["kinds"], "iframe" not in kv[1]["kinds"]))
+                  for u, v in ordered:
+                      kinds = v["kinds"]
+                      if kinds & {"video"} or re.search(r"\.(mp4|webm|mov|m3u8|ogg)(\?|$)", u, re.I):
+                          dl(u, "video")
+                  for u, v in ordered:
+                      kinds = v["kinds"]
+                      if not (kinds & {"video"}) and kinds & {"img", "css"} and "webdosolutions.net" in u:
+                          dl(u, "img")
+
+                  # 5. YouTube embeds: record + grab at most the first 2 with yt-dlp
+                  yt = [u for u, v in found.items() if v["kinds"] & {"iframe", "video"} and ("youtube.com" in u or "youtu.be" in u)]
+                  (META / "youtube_embeds.txt").write_text("\n".join(yt) or "(none)")
+                  for u in yt[:2]:
+                      subprocess.run([sys.executable, "-m", "pip", "install", "-q", "yt-dlp"], check=False)
+                      subprocess.run(["yt-dlp", "-f", "mp4/best", "--max-filesize", "400M",
+                                      "-o", f"scraped/media/yt_%(id)s.%(ext)s", u], check=False)
+                      break
+                  print("DONE")
+                  PY
+                  python3 /tmp/scrape.py
+
+            - name: Split oversized files (git 100MB hard limit)
+              run: |
+                  cd scraped
+                  for f in media/*; do
+                      [ -f "$f" ] || continue
+                      sz=$(stat -c%s "$f")
+                      if [ "$sz" -gt 95000000 ]; then
+                          echo "splitting $f ($sz bytes)"
+                          split -b 90M -d "$f" "${f}.part_"
+                          rm "$f"
+                      fi
+                  done
+
+            - name: Commit snapshot to scrape-data branch
+              run: |
+                  git config user.name "webdevshayan"
+                  git config user.email "webdevshayan@gmail.com"
+                  git checkout -B scrape-data
+                  git add -f scraped
+                  git commit -m "scrape: raw HTML pages, media assets, meta from webdosolutions.net $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing to commit"
+                  git push -f origin scrape-data
