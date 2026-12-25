@@ -57,6 +57,10 @@ async fn public_files_are_served_by_the_application(app: Application) {
         "/robots.txt",
         "/sitemap.xml",
         "/llms.txt",
+        "/videos/hero.webm",
+        "/images/ozair-sharif.png",
+        "/images/orientation-thumb.jpg",
+        "/images/webdo-logo.png",
     ] {
         app.get(path).await.assert_ok();
     }

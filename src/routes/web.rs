@@ -26,6 +26,11 @@ pub fn routes(route: &mut Router) {
     route.get("/robots.txt", assets::robots_txt);
     route.get("/sitemap.xml", assets::sitemap_xml);
     route.get("/llms.txt", assets::llms_txt);
+    // Real media scraped from the live site: hero-section video + photography.
+    route.get("/videos/hero.webm", assets::hero_video);
+    route.get("/images/ozair-sharif.png", assets::ozair_photo);
+    route.get("/images/orientation-thumb.jpg", assets::orientation_thumb);
+    route.get("/images/webdo-logo.png", assets::webdo_logo);
 
     // Health check, Laravel convention: GET /up answers 200 when the
     // application is reachable.

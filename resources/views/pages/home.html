@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://webdosolutions.vercel.app/og-image.png">
   <script type="application/ld+json">[
 {"@context":"https://schema.org","@type":"WebSite","name":"Webdo Solutions","url":"https://webdosolutions.vercel.app/","inLanguage":"en-PK"},
-{"@context":"https://schema.org","@type":"EducationalOrganization","@id":"https://webdosolutions.vercel.app/#institute","name":"Webdo Solutions","url":"https://webdosolutions.vercel.app/","description":"AI digital marketing institute and live agency in Lahore. FBR-registered (NTN 3520141929089), 4.9★ across 120+ Google & video reviews, 100+ international agency projects.","telephone":"+923055245594","email":"info@webdosolutions.pk","address":{"@type":"PostalAddress","streetAddress":"Harbanspura Road","addressLocality":"Lahore","addressCountry":"PK"},"areaServed":["Lahore","Pakistan"],"sameAs":[]},
+{"@context":"https://schema.org","@type":"EducationalOrganization","@id":"https://webdosolutions.vercel.app/#institute","name":"Webdo Solutions","url":"https://webdosolutions.vercel.app/","description":"AI digital marketing institute and live agency in Lahore. FBR-registered (NTN 3520141929089), 4.9★ across 120+ Google & video reviews, 100+ international agency projects.","telephone":"+923055245594","email":"info@webdosolutions.net","address":{"@type":"PostalAddress","streetAddress":"Harbanspura Road","addressLocality":"Lahore","addressCountry":"PK"},"areaServed":["Lahore","Pakistan"],"sameAs":[]},
 {"@context":"https://schema.org","@type":"Course","name":"4-Month AI Digital Marketing Diploma + 3-Month Live SEO Agency Internship","description":"A 4-month AI digital marketing diploma covering SEO, AEO, content, paid media and Claude AI workflows, bundled with a 3-month live agency internship and job placement support.","provider":{"@id":"https://webdosolutions.vercel.app/#institute"},"url":"https://webdosolutions.vercel.app/ai-diploma","offers":{"@type":"Offer","price":8000,"priceCurrency":"PKR","category":"Monthly Installment (Online)","availability":"https://schema.org/InStock"}}
 ]</script>
   <title>Webdo Solutions — AI Digital Marketing Institute &amp; Agency | Lahore</title>
@@ -251,11 +251,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Right 5 Cols: Full-Height Cobalt Ink Architectural Founder Frame -->
           <div class="lg:col-span-5 rounded-lg overflow-hidden bg-light-primary text-light-on-primary flex flex-col justify-between">
             <div class="relative flex-1 min-h-[280px] bg-light-primary-container overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3gFgLSpXvXBIKkqoxEDR3LxyHAmid5fs6HqBP2ZHpFBQhbYsE1HjEX_DMt16Asrq7hmvM_5yqEeW5sUUB-EH2ohRNBlw5zP32KzUZY0lnOWnV5X0xJ3qnt3jaPTkrPJvF3Uauq7dD-M49qq2zaL2Ts-v31zbHIJIhe4mPANuL7i26aU1vfmcXYDwaPGmg19_jDOPrUtACK0x8qyAKZ3mmK36CDtLt5tD_ZnNYkl2V_ifM287qH3f5expWCFlivRM" alt="Sir Ozair Sharif, CEO and Founder at Webdo Solutions" class="w-full h-full object-cover object-top">
+              <!-- Hero-section video grabbed from the live webdosolutions.net:
+                   Sir Ozair Sharif's 10s talking-head loop, muted autoplay like
+                   the original, with a voice toggle. -->
+              <video id="heroVideo" src="/videos/hero.webm" autoplay loop muted playsinline preload="metadata"
+                     poster="/images/ozair-sharif.png"
+                     aria-label="Sir Ozair Sharif introducing Webdo Solutions"
+                     class="w-full h-full object-cover object-top"></video>
               <a href="#orientation-preview" class="absolute bottom-4 left-4 inline-flex items-center gap-gutter-xs rounded-md bg-light-surface-container-lowest/95 text-light-primary px-3 py-2 font-label text-label-sm hover:bg-light-surface-container-lowest transition-colors">
                 <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">play_arrow</span>
                 <span data-design-text-token="label-sm">Watch 1-Min Reel</span>
               </a>
+              <button type="button" id="heroVoiceBtn" onclick="toggleHeroVoice()"
+                      class="absolute bottom-4 right-4 inline-flex items-center gap-gutter-xs rounded-md bg-light-surface-container-lowest/95 text-light-primary px-3 py-2 font-label text-label-sm hover:bg-light-surface-container-lowest transition-colors">
+                <span class="material-symbols-outlined text-title-md text-light-secondary" id="heroVoiceIcon" aria-hidden="true">volume_off</span>
+                <span data-design-text-token="label-sm" id="heroVoiceLabel">Turn Voice On</span>
+              </button>
             </div>
             <div class="p-gutter-lg flex items-center justify-between gap-gutter-sm border-t border-light-on-primary/15">
               <div>
@@ -330,7 +341,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Custom Elementor/Gutenberg architecture, WooCommerce, Core Web Vitals, and AI-assisted UI.</p>
             </div>
             <div class="pt-gutter-sm border-t border-light-outline-variant/40 flex items-center justify-between">
-              <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Standalone: PKR 12,000</span>
+              <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Standalone: PKR 10,000</span>
               <button type="button" onclick="openAdmissionDrawer(&#39;diploma&#39;)" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Enroll →</button>
             </div>
           </article>
@@ -341,11 +352,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">03 • 30 LESSONS</span>
                 <span class="rounded-md bg-success-container text-on-success-container px-2 py-0.5 font-mono text-mono-sm" data-design-text-token="mono-sm">In Diploma</span>
               </div>
-              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">SEO, AEO, GEO &amp; Blogging</h3>
+              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">SEO, AEO, GEO &amp; Blogging + Guest Posting</h3>
               <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Technical SEO, Search Console indexing, and ranking brands in ChatGPT, Perplexity &amp; Google AI.</p>
             </div>
             <div class="pt-gutter-sm border-t border-light-outline-variant/40 flex items-center justify-between">
-              <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Standalone: PKR 14,000</span>
+              <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Standalone: PKR 18,000</span>
               <button type="button" onclick="openAdmissionDrawer(&#39;diploma&#39;)" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Enroll →</button>
             </div>
           </article>
@@ -356,7 +367,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">04 • 10 LESSONS</span>
                 <span class="rounded-md bg-success-container text-on-success-container px-2 py-0.5 font-mono text-mono-sm" data-design-text-token="mono-sm">In Diploma</span>
               </div>
-              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">AI Video Ads &amp; Automation</h3>
+              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">AI Video Ads, YouTube &amp; Content Automation</h3>
               <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">AI commercial scripting, YouTube automation, faceless channels, and short-form reel pipelines.</p>
             </div>
             <div class="pt-gutter-sm border-t border-light-outline-variant/40 flex items-center justify-between">
@@ -371,11 +382,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">05 • 10 LESSONS</span>
                 <span class="rounded-md bg-success-container text-on-success-container px-2 py-0.5 font-mono text-mono-sm" data-design-text-token="mono-sm">In Diploma</span>
               </div>
-              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">AI Freelancing &amp; Client Hunting</h3>
+              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Freelancing &amp; Client Hunting with AI</h3>
               <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Upwork, LinkedIn outreach, $18,000+ Flippa asset building, and international client closing.</p>
             </div>
             <div class="pt-gutter-sm border-t border-light-outline-variant/40 flex items-center justify-between">
-              <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Standalone: PKR 10,000</span>
+              <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Standalone: PKR 8,000</span>
               <button type="button" onclick="openAdmissionDrawer(&#39;diploma&#39;)" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Enroll →</button>
             </div>
           </article>
@@ -401,7 +412,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section id="orientation-preview" class="max-w-[1200px] mx-auto w-full px-page-margin">
         <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div class="lg:col-span-5 rounded-lg overflow-hidden aspect-[4/3] bg-light-primary-container">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmR8jmmcuZ5RSuJ-t7HuehlHr2w7TJY8ByDtRgBF3pazxoyjFBnndLEJaFb35fSbw_uwFvXJMG-PzbdwiucZ1IZyiWmy2mTMfHwZRiK-3LzgW4NxJyV5xqe0mcmJK_bbURBx8J8293Sh_mp7Rvn5eRXOGcAET2KSdx4tnHUaAJXft9oUOqPt34nW8oEfFbGQMD6i2q9CmuZL22KLAJ_q-ApdX5j51DxxJR51pYWANsaWpwVHLIfZ4wK2Xa4VjPfOgByw" alt="Free Live Orientation Class with Sir Ozair Sharif" class="w-full h-full object-cover">
+            <img src="/images/orientation-thumb.jpg" alt="Free Live Orientation Class with Sir Ozair Sharif" class="w-full h-full object-cover">
           </div>
           <div class="lg:col-span-7 flex flex-col gap-gutter-md">
             <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Free Live Orientation Class • 100% Free Access</span>
@@ -714,7 +725,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-col gap-gutter-sm">
             <span class="font-mono text-mono-sm text-light-on-primary/70 uppercase tracking-wider" data-design-text-token="mono-sm">Contact</span>
             <div class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-primary">
-              <a href="mailto:info@webdosolutions.pk" class="hover:underline">info@webdosolutions.pk</a>
+              <a href="mailto:info@webdosolutions.net" class="hover:underline">info@webdosolutions.net</a>
               <span class="tabular-nums">+92 305 5245594</span>
               <span>Harbanspura Rd, Lahore</span>
             </div>
@@ -831,6 +842,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function submitDrawer(e) {
       e.preventDefault();
       document.getElementById('drawer-success').hidden = false;
+    }
+
+    // Hero video voice toggle - mirrors the live site's "Turn Voice On".
+    function toggleHeroVoice() {
+      var v = document.getElementById('heroVideo');
+      var icon = document.getElementById('heroVoiceIcon');
+      var label = document.getElementById('heroVoiceLabel');
+      if (v.muted) {
+        v.muted = false;
+        v.volume = 1;
+        v.play();
+        icon.textContent = 'volume_up';
+        label.textContent = 'Turn Voice Off';
+      } else {
+        v.muted = true;
+        icon.textContent = 'volume_off';
+        label.textContent = 'Turn Voice On';
+      }
     }
   </script>
 

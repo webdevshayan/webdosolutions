@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://webdosolutions.vercel.app/og-image.png">
   <script type="application/ld+json">[
 {"@context":"https://schema.org","@type":"WebSite","name":"Webdo Solutions","url":"https://webdosolutions.vercel.app/","inLanguage":"en-PK"},
-{"@context":"https://schema.org","@type":"EducationalOrganization","@id":"https://webdosolutions.vercel.app/#institute","name":"Webdo Solutions","url":"https://webdosolutions.vercel.app/","description":"AI digital marketing institute and live agency in Lahore. FBR-registered (NTN 3520141929089), 4.9★ across 120+ Google & video reviews, 100+ international agency projects.","telephone":"+923055245594","email":"info@webdosolutions.pk","address":{"@type":"PostalAddress","streetAddress":"Harbanspura Road","addressLocality":"Lahore","addressCountry":"PK"},"areaServed":["Lahore","Pakistan"],"sameAs":[]},
+{"@context":"https://schema.org","@type":"EducationalOrganization","@id":"https://webdosolutions.vercel.app/#institute","name":"Webdo Solutions","url":"https://webdosolutions.vercel.app/","description":"AI digital marketing institute and live agency in Lahore. FBR-registered (NTN 3520141929089), 4.9★ across 120+ Google & video reviews, 100+ international agency projects.","telephone":"+923055245594","email":"info@webdosolutions.net","address":{"@type":"PostalAddress","streetAddress":"Harbanspura Road","addressLocality":"Lahore","addressCountry":"PK"},"areaServed":["Lahore","Pakistan"],"sameAs":[]},
 {"@context":"https://schema.org","@type":"Course","name":"4-Month AI Digital Marketing Diploma + 3-Month Live SEO Agency Internship","description":"A 4-month AI digital marketing diploma covering SEO, AEO, content, paid media and Claude AI workflows, bundled with a 3-month live agency internship and job placement support.","provider":{"@id":"https://webdosolutions.vercel.app/#institute"},"url":"https://webdosolutions.vercel.app/ai-diploma","offers":{"@type":"Offer","price":8000,"priceCurrency":"PKR","category":"Monthly Installment (Online)","availability":"https://schema.org/InStock"}}
 ]</script>
   <title>Webdo Solutions — Mobile Flagship</title>
@@ -194,8 +194,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="rounded-xl overflow-hidden bg-light-primary text-light-on-primary p-gutter-md flex flex-col gap-gutter-sm">
           <div class="rounded-lg overflow-hidden aspect-[4/3]">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3gFgLSpXvXBIKkqoxEDR3LxyHAmid5fs6HqBP2ZHpFBQhbYsE1HjEX_DMt16Asrq7hmvM_5yqEeW5sUUB-EH2ohRNBlw5zP32KzUZY0lnOWnV5X0xJ3qnt3jaPTkrPJvF3Uauq7dD-M49qq2zaL2Ts-v31zbHIJIhe4mPANuL7i26aU1vfmcXYDwaPGmg19_jDOPrUtACK0x8qyAKZ3mmK36CDtLt5tD_ZnNYkl2V_ifM287qH3f5expWCFlivRM" alt="Sir Ozair Sharif, Founder at Webdo Solutions" class="w-full h-full object-cover object-top">
+            <video id="heroVideo" src="/videos/hero.webm" autoplay loop muted playsinline preload="metadata" poster="/images/ozair-sharif.png" aria-label="Sir Ozair Sharif introducing Webdo Solutions" class="w-full h-full object-cover object-top"></video>
           </div>
+          <button type="button" id="heroVoiceBtn" onclick="toggleHeroVoice()" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-md bg-light-on-primary/10 text-light-on-primary px-3 py-2 font-label text-label-sm">
+            <span class="material-symbols-outlined text-title-sm" id="heroVoiceIcon" aria-hidden="true">volume_off</span>
+            <span data-design-text-token="label-sm" id="heroVoiceLabel">Turn Voice On</span>
+          </button>
           <div class="flex items-center justify-between">
             <div>
               <p class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Sir Ozair Sharif</p>
@@ -340,7 +344,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="flex flex-col gap-gutter-xs">
           <span class="font-mono text-mono-sm text-light-on-primary/70 uppercase" data-design-text-token="mono-sm">Contact</span>
-          <span class="font-body text-body-md text-light-on-primary">info@webdosolutions.pk</span>
+          <span class="font-body text-body-md text-light-on-primary">info@webdosolutions.net</span>
           <span class="font-body text-body-md text-light-on-primary">Harbanspura Rd, Lahore</span>
         </div>
       </div>
@@ -389,6 +393,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         price.textContent = 'PKR 12,000/mo';
         reg.textContent = 'PKR 24,000';
         desc.textContent = 'On-campus Lahore lab (Harbanspura Rd), face-to-face mentorship with Sir Ozair Sharif, and on-site agency internship.';
+      }
+    }
+
+    // Hero video voice toggle - mirrors the live site's "Turn Voice On".
+    function toggleHeroVoice() {
+      var v = document.getElementById('heroVideo');
+      var icon = document.getElementById('heroVoiceIcon');
+      var label = document.getElementById('heroVoiceLabel');
+      if (v.muted) {
+        v.muted = false;
+        v.volume = 1;
+        v.play();
+        icon.textContent = 'volume_up';
+        label.textContent = 'Turn Voice Off';
+      } else {
+        v.muted = true;
+        icon.textContent = 'volume_off';
+        label.textContent = 'Turn Voice On';
       }
     }
   </script>

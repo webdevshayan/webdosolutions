@@ -19,6 +19,12 @@ const FILES: &[(&str, &str)] = &[
     ("robots.txt", "text/plain; charset=utf-8"),
     ("sitemap.xml", "application/xml"),
     ("llms.txt", "text/plain; charset=utf-8"),
+    // Real assets grabbed from the live webdosolutions.net: the hero-section
+    // video (Sir Ozair Sharif's 10s talking-head loop) and photography.
+    ("videos/hero.webm", "video/webm"),
+    ("images/ozair-sharif.png", "image/png"),
+    ("images/orientation-thumb.jpg", "image/jpeg"),
+    ("images/webdo-logo.png", "image/png"),
 ];
 
 /// Serve one embedded file, or 404 when the path is not in the allowlist.
@@ -63,4 +69,20 @@ pub async fn sitemap_xml() -> laravel::Result<Response> {
 
 pub async fn llms_txt() -> laravel::Result<Response> {
     serve("llms.txt").await
+}
+
+pub async fn hero_video() -> laravel::Result<Response> {
+    serve("videos/hero.webm").await
+}
+
+pub async fn ozair_photo() -> laravel::Result<Response> {
+    serve("images/ozair-sharif.png").await
+}
+
+pub async fn orientation_thumb() -> laravel::Result<Response> {
+    serve("images/orientation-thumb.jpg").await
+}
+
+pub async fn webdo_logo() -> laravel::Result<Response> {
+    serve("images/webdo-logo.png").await
 }

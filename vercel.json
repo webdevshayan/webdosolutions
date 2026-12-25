@@ -18,7 +18,11 @@
     { "source": "/og-image.png", "destination": "/api/index?route=/og-image.png" },
     { "source": "/robots.txt", "destination": "/api/index?route=/robots.txt" },
     { "source": "/sitemap.xml", "destination": "/api/index?route=/sitemap.xml" },
-    { "source": "/llms.txt", "destination": "/api/index?route=/llms.txt" }
+    { "source": "/llms.txt", "destination": "/api/index?route=/llms.txt" },
+    { "source": "/videos/hero.webm", "destination": "/api/index?route=/videos/hero.webm" },
+    { "source": "/images/ozair-sharif.png", "destination": "/api/index?route=/images/ozair-sharif.png" },
+    { "source": "/images/orientation-thumb.jpg", "destination": "/api/index?route=/images/orientation-thumb.jpg" },
+    { "source": "/images/webdo-logo.png", "destination": "/api/index?route=/images/webdo-logo.png" }
   ],
   "headers": [
     {
