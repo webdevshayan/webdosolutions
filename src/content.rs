@@ -184,14 +184,8 @@ mod tests {
         };
         assert_eq!(by_slug("ai-social-media-marketing").fee_pkr, 10_000);
         assert_eq!(by_slug("wordpress-website-development").fee_pkr, 10_000);
-        assert_eq!(
-            by_slug("seo-aeo-geo-blogging-guest-posting").fee_pkr,
-            18_000
-        );
-        assert_eq!(
-            by_slug("ai-video-ads-youtube-automation").fee_pkr,
-            8_000
-        );
+        assert_eq!(by_slug("seo-aeo-geo-blogging-guest-posting").fee_pkr, 18_000);
+        assert_eq!(by_slug("ai-video-ads-youtube-automation").fee_pkr, 8_000);
         assert_eq!(by_slug("freelancing-client-hunting-ai").fee_pkr, 8_000);
     }
 
