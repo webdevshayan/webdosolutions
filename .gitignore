@@ -31,3 +31,9 @@ scraped/
 *.db-journal
 *.db-wal
 *.db-shm
+
+# Next.js build output
+.next/
+out/
+next-env.d.ts
+tsconfig.tsbuildinfo
