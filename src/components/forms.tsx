@@ -168,7 +168,7 @@ export function OrientationForm({
       <h3 className="display text-[22px]">Reserve your free seat</h3>
       <label className="flex flex-col gap-1.5 text-[13.5px] font-semibold">
         Choose a session
-        <select name="session_id" required className="field" defaultValue={sessions[0]?.id}>
+        <select name="session_id" required className="field" defaultValue={sessions.find((s) => !s.full)?.id}>
           {sessions.map((s) => (
             <option key={s.id} value={s.id} disabled={s.full}>
               {s.label}
@@ -234,6 +234,7 @@ export function ApproveForm({ token }: { token: string }) {
   }
   return (
     <form action={action} className="card-float p-6 flex flex-col gap-3.5">
+      <input type="hidden" name="token" value={token} />
       <span className="mono-label">E-APPROVAL · TYPED SIGNATURE IS LEGALLY RECORDED WITH A TIMESTAMP</span>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <label className="flex flex-col gap-1.5 text-[13.5px] font-semibold">
