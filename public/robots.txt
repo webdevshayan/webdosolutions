@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://webdosolutions.vercel.app/sitemap.xml

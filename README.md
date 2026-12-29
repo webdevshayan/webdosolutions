@@ -1,66 +1,59 @@
 # Webdo Solutions — webdosolutions.net
 
-The Webdo Solutions marketing site (AI Digital Marketing Institute & live agency, Lahore) as a
-**Laravel Rust** application — [laravel.com/rust](https://laravel.com/rust), the `laravel-rust` crate
-(0.5, Axum/Tokio + minijinja) — deployed to Vercel through the Rust runtime's `api/index.rs`
-serverless function.
+The Webdo Solutions site as a **Next.js (App Router) full-stack product**: the marketing
+site for the AI Digital Marketing Institute (Lahore) and the SEO/AEO/GEO agency, plus the
+operating system behind it — leads pipeline, orientation booking with capacity + WhatsApp
+group delivery, enrollments → monthly fee invoices → payments → receipts, agency proposal
+builder with client e-approval, a client portal (reports / invoices / messages), and a
+student portal (courses / fees / certificates / announcements). 6-screen minimal admin.
 
-## Pages
+## Stack
 
-| Route | Design source (Stitch redesign) |
-| --- | --- |
-| `/` | `homepage_desktop.html` — 1280px flagship |
-| `/` (phones, by user-agent) | `homepage_mobile.html` — 390px flagship |
-| `/courses` | `all_courses_b2b_track_desktop.html` |
-| `/ai-diploma` | `4_month_ai_diploma_desktop.html` |
-| `/about` | `about_campus_verification_desktop.html` |
-| `/orientation` | `free_orientation_funnel_mobile.html` |
+- Next.js 15 App Router + React 19, TypeScript, Tailwind CSS v4
+- DB: `@libsql/client` — works unchanged against a local SQLite file and remote Turso
+- Auth: scrypt password hashing, HMAC-signed httpOnly session cookies, optional TOTP 2FA for admin
+- No paid APIs: WhatsApp touchpoints are `wa.me` deep links; calendar invites are generated `.ics` files
 
-The server paints the right homepage before any JavaScript runs: phones (user-agent sniffing)
-get the mobile flagship, everything else the desktop one. No client redirect, no layout flash.
-
-## Content model (Oxleaf convention)
-
-Content types are defined in Rust — [`src/content.rs`](src/content.rs) — following the Oxleaf CMS
-model ([laravel-news.com/oxleaf-laravel-rust-cms](https://laravel-news.com/oxleaf-laravel-rust-cms)):
-programs, campus/trust facts, and the page registry are the single source of truth. The sitemap,
-llms.txt, and JSON-LD all derive from those declarations, and the same types can later be attached
-to a real Oxleaf admin (requires a persistent PostgreSQL/SQLite host — the serverless runtime has
-none).
-
-## SEO / AEO
-
-- Canonical + Open Graph + Twitter cards + JSON-LD (`WebSite`, `EducationalOrganization`,
-  `Course`, `BreadcrumbList`) on every page
-- `robots.txt`, `sitemap.xml` (generated from the content registry), `llms.txt` for AI answer engines
-- Branded OG image at `/og-image.png` (1200×630)
-
-## Structure
-
-```
-api/index.rs            Vercel Rust runtime adapter (boots the app once, hands it every request)
-src/app.rs              Application configuration (views namespace, routes, trusted hosts)
-src/routes/web.rs       GET routes: pages, embedded public files, /up health check
-src/http/handlers/      pages (UA-aware home), assets (allowlisted embedded files), health
-src/content.rs          Oxleaf-style content types: programs, trust facts, page registry
-resources/views/pages/  The six Stitch-designed views (minijinja, embedded via laravel::embed!)
-public/                 favicon, logo, OG image (embedded at build time)
-tests/pages.rs          Rendering, UA routing, allowlist, sitemap, and SEO meta tests
-```
-
-## Local development
+## Run locally
 
 ```bash
-cargo run            # http://localhost:8000 (PORT overrides)
-cargo test           # 21 tests: rendering, UA routing, SEO meta, allowlist
-cargo fmt --check && cargo clippy --all-targets -- -D warnings
+npm install
+npm run db:seed     # creates/migrates + seeds DATABASE_URL (default file:local.db)
+npm run dev         # http://localhost:3000
 ```
 
-## Deploy
+Demo accounts (from seed):
+- Admin: `admin@webdosolutions.pk` / `admin1234` (override with `ADMIN_EMAIL`/`ADMIN_PASSWORD` before seeding)
+- Student: `demo@webdosolutions.pk` / `demo1234`
+- Client: `melissa@lopezlaw.example` / `demo1234`
 
-Every push to `main` runs CI (fmt, clippy, tests) and the deploy workflow
-(`cargo zigbuild` cross-compile → `vercel build` → `vercel deploy --prebuilt --prod`).
-Credentials live in repo Settings > Secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`
-— never echoed, never printed, referenced only through `${{ secrets.* }}`.
+## Environment
 
-Production: https://webdosolutions.vercel.app
+Copy `.env.example` to `.env` and fill it in. **Never commit real secrets** — `.env*` is
+gitignored. For production:
+
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | `libsql://…` Turso URL (or `file:` path in dev) |
+| `DATABASE_AUTH_TOKEN` | Turso auth token |
+| `SESSION_SECRET` | HMAC key for session cookies — set a long random string |
+| `CERT_SECRET` | HMAC key for certificate verification — set a long random string |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Seeded into `users` by `npm run db:seed` |
+| `ADMIN_TOTP_SECRET` | Base32 TOTP secret; when set, admin login requires a 2FA code |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL for metadata/sitemap |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | wa.me target for CTAs |
+
+## Deployment (Vercel)
+
+The repo has no deploy workflow by design. To deploy: import the repo into the existing
+Vercel project (framework auto-detects Next.js), set the env vars above in the project
+settings, run `npm run db:seed` once against the Turso URL, then deploy.
+
+## Security posture
+
+- All admin/portal routes and server actions re-check the session server-side; unauthenticated
+  requests are redirected to login
+- All queries parameterized via `@libsql/client` bound args; inputs validated in `src/lib/validate.ts`
+- Certificates are HMAC-signed (`/verify-certificate`, `GET /api/verify`) and tamper-evident
+- `audit_logs` records admin logins, lead edits, enrollments, payments, certificate issuance
+- No public settings/debug endpoints; `/up` is the only health check
