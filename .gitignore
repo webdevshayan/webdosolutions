@@ -23,3 +23,11 @@ scripts/
 tmp/
 .vercel
 .env*
+
+# Scraped production artifacts — must never be committed (credential exposure)
+scraped/
+# Local SQLite databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
