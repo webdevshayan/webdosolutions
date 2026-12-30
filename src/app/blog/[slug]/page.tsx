@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { MarketingShell } from "@/components/site";
 import { getRow, s, n } from "@/lib/db";
+import { sanitizePostHtml } from "@/lib/sanitize-html";
 
 export const dynamic = "force-dynamic";
 
@@ -37,8 +38,8 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         <h1 className="display text-[44px]">{p.title}</h1>
         <p className="text-[17px] leading-relaxed" style={{ color: "var(--fg-muted)" }}>{p.lead}</p>
         <div className="prose-post pt-4" style={{ borderTop: "1px solid var(--border)" }}>
-          <div dangerouslySetInnerHTML={{ __html: p.body_html }} />
-          <ul dangerouslySetInnerHTML={{ __html: p.bullets_html }} />
+          <div dangerouslySetInnerHTML={{ __html: sanitizePostHtml(p.body_html) }} />
+          <ul dangerouslySetInnerHTML={{ __html: sanitizePostHtml(p.bullets_html) }} />
         </div>
         <span className="mono-label mt-6">BY {p.author.toUpperCase()} · {p.read_minutes} MIN READ · WEBDO SOLUTIONS</span>
       </article>

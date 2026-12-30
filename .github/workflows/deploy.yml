@@ -1,0 +1,26 @@
+name: Deploy to Vercel
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_SECRETS: ${{ secrets.VERCEL_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Deploy to Vercel (remote build)
+        if: env.HAS_SECRETS == 'true'
+        run: npx vercel deploy --prod --yes --token=$VERCEL_TOKEN
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      - name: Secrets pending
+        if: env.HAS_SECRETS != 'true'
+        run: echo "VERCEL_TOKEN / VERCEL_ORG_ID / VERCEL_PROJECT_ID not set yet - add them under Settings > Secrets and variables > Actions."
