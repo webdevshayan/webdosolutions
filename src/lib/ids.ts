@@ -52,17 +52,18 @@ export function verifyPassword(password: string, stored: string): boolean {
 /* Secrets                                                             */
 /* ------------------------------------------------------------------ */
 
-function secret(name: string, devFallback: string): string {
+function secret(name: string): string {
   const v = process.env[name];
   if (v) return v;
-  // Dev-only fallback so the app boots without env setup; production must
-  // set these (see .env.example). We surface the risk in logs.
-  console.warn(`[webdo] ${name} is not set — using a development fallback. Set it before production.`);
-  return devFallback;
+  // Fail closed: signing keys derived from public dev constants would let
+  // anyone forge certificates and sessions, so refuse to run unconfigured.
+  throw new Error(
+    `[webdo] ${name} is not set. Certificate and session secrets are required (see .env.example).`
+  );
 }
 
-export const sessionSecret = () => secret("SESSION_SECRET", "webdo-dev-session-secret-change-me");
-export const certSecret = () => secret("CERT_SECRET", "webdo-dev-cert-secret-change-me");
+export const sessionSecret = () => secret("SESSION_SECRET");
+export const certSecret = () => secret("CERT_SECRET");
 
 /* ------------------------------------------------------------------ */
 /* Certificates (HMAC-signed, publicly verifiable)                     */
