@@ -15,6 +15,10 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Webdo Solutions",
     locale: "en_PK",
+    title: "Webdo Solutions — AI Digital Marketing Institute & Agency | Lahore",
+    description:
+      "Learn Technical SEO, AEO, GEO, WordPress and Claude AI workflows from Sir Ozair Sharif — followed by a guaranteed 3-month live agency internship on real US, UK, CA & UAE client accounts.",
+    url: "/",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image" },

@@ -5,6 +5,7 @@ import { getRows, s, type Row } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
+  alternates: { canonical: "/courses" },
   title: "All Certified Courses & the B2B Marketing Track",
   description: "Five standalone certified courses, the job-based B2B track, and the 4-Month AI Digital Marketing Diploma — online and on-campus in Lahore.",
 };

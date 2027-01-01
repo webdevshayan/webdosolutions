@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = await program(slug);
   if (!p) return {};
-  return { title: p.title, description: p.descr };
+  return { title: p.title, description: p.descr, alternates: { canonical: `/courses/${slug}` } };
 }
 
 export default async function CourseDetail({ params }: { params: Promise<{ slug: string }> }) {

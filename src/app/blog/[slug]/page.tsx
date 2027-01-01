@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = await post(slug);
   if (!p) return {};
-  return { title: p.title, description: p.lead };
+  return { title: p.title, description: p.lead, alternates: { canonical: `/blog/${slug}` } };
 }
 
 export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {

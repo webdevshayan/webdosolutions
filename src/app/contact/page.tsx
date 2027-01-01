@@ -4,6 +4,7 @@ import { LeadForm } from "@/components/forms";
 import { SITE } from "@/lib/content";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact — Institute & Agency",
   description: "Reach Webdo Solutions: WhatsApp, phone, email, or the contact form. Mon–Sat, 9 AM–7 PM PKT, Harbanspura Road, Lahore.",
 };

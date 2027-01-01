@@ -6,6 +6,7 @@ import { fmtDate } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
+  alternates: { canonical: "/blog" },
   title: "Blog — SEO / AEO / GEO Field Notes",
   description: "Field notes from the Webdo agency floor and institute: AEO/GEO engineering, Meta Ads in Pakistan, and high-income freelancing skills.",
 };

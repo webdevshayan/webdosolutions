@@ -8,6 +8,7 @@ import { fmtDate } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
+  alternates: { canonical: "/verify-certificate" },
   title: "Verify a Certificate",
   description: "Validate any Webdo Solutions graduate certificate ID online — HMAC-signed, tamper-evident verification.",
 };

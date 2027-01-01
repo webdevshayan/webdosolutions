@@ -6,6 +6,7 @@ import { fmtDate } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
+  alternates: { canonical: "/orientation" },
   title: "Free Live Orientation Class — Reserve Your Seat",
   description: "Attend a free live orientation with Sir Ozair Sharif before enrolling. Reserve a seat online and receive your joining link and WhatsApp group invite automatically.",
 };

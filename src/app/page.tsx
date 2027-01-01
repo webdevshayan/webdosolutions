@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingShell } from "@/components/site";
 import { SITE, HERO_STATS, TRUST_FACTS, TESTIMONIALS, PATHWAY, TRACKS } from "@/lib/content";
 import { getRows, s } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 type Program = { key: string; slug: string; title: string; descr: string; lessons: string; fee: string; original_fee: string | null; weeks: string; cat: string };
 

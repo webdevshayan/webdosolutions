@@ -6,6 +6,7 @@ import { getRows, s, type Row } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
+  alternates: { canonical: "/agency" },
   title: "SEO, AEO & GEO Agency — US/UK Retainers from $400/mo",
   description: "Webdo Solutions is an AI Search & Digital Growth agency serving US, UK, CA & UAE clients: SEO, AEO/GEO citations, WordPress builds and white-label work. No contract, monthly reporting.",
 };

@@ -3,6 +3,7 @@ import { MarketingShell } from "@/components/site";
 import { SITE, TRUST_FACTS } from "@/lib/content";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About, Lahore Campus & FBR Verification",
   description: "Webdo Solutions is an FBR-registered (NTN 3520141929089) AI digital marketing institute and agency on Harbanspura Road, Lahore, led by Sir Ozair Sharif.",
 };

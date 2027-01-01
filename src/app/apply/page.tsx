@@ -5,6 +5,7 @@ import { getRows, s } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
+  alternates: { canonical: "/apply" },
   title: "Apply for Admission",
   description: "Apply to any Webdo Solutions course or the 4-Month AI Digital Marketing Diploma. Our admissions team confirms your seat, batch, and first invoice within one working day.",
 };

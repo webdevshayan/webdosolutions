@@ -5,6 +5,7 @@ import { SYLLABUS, TRACKS } from "@/lib/content";
 import { SITE } from "@/lib/content";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/ai-diploma" },
   title: "4-Month AI Digital Marketing Diploma + 3-Month SEO Internship",
   description: "A 4-month AI digital marketing diploma covering SEO, AEO, content, paid media and Claude AI workflows, bundled with a 3-month live agency internship and job placement support.",
 };
