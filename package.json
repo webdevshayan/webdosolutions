@@ -2,7 +2,7 @@
   "name": "webdosolutions",
   "version": "1.0.0",
   "private": true,
-  "description": "Webdo Solutions — AI Digital Marketing Institute (Lahore) & SEO/AEO/GEO Agency. Next.js App Router full-stack app.",
+  "description": "Webdo Solutions \u2014 AI Digital Marketing Institute (Lahore) & SEO/AEO/GEO Agency. Next.js App Router full-stack app.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -15,7 +15,9 @@
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
-  "overrides": { "postcss": "^8.5.23" },
+  "overrides": {
+    "postcss": "^8.5.23"
+  },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.0",
     "@types/node": "^22.0.0",
@@ -23,5 +25,6 @@
     "@types/react-dom": "^19.1.0",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.8.0"
-  }
+  },
+  "author": "Shayan Ali <webdevshayan@gmail.com>"
 }

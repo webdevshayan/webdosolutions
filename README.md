@@ -57,3 +57,15 @@ settings, run `npm run db:seed` once against the Turso URL, then deploy.
 - Certificates are HMAC-signed (`/verify-certificate`, `GET /api/verify`) and tamper-evident
 - `audit_logs` records admin logins, lead edits, enrollments, payments, certificate issuance
 - No public settings/debug endpoints; `/up` is the only health check
+
+## Author
+
+Shayan Ali (webdevshayan@gmail.com)
+
+## Live
+
+https://webdosolutions.vercel.app
+
+## License
+
+MIT
