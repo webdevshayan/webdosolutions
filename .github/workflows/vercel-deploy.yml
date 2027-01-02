@@ -19,9 +19,5 @@ jobs:
           node-version: 22
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
-      - name: Pull production environment
-        run: vercel pull --yes --environment=production
-      - name: Build
-        run: vercel build --prod
-      - name: Deploy to production
-        run: vercel deploy --prebuilt --prod
+      - name: Deploy (remote build on Vercel)
+        run: vercel --prod
